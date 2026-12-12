@@ -34,7 +34,31 @@ English: `README.en.md`.
 - **Mỗi lượt, Claude gửi lại toàn bộ cuộc trò chuyện.** Phiên dài thì mỗi lượt sau đắt hơn lượt trước. Nên chia việc
   thành phiên ngắn, giữ phần nền nhỏ, và đừng nhét cả file to vào cuộc trò chuyện.
 
+### Cài WSL cho máy Windows
+Dùng Mac hoặc Linux thì bỏ qua mục này. Plugin chạy trên Linux, nên máy Windows cần cài WSL (một Linux nhỏ chạy
+ngay trong Windows) trước. Làm 1 lần, mất khoảng 10 phút.
+
+**Cần:** Windows 10 bản 2004 trở lên, hoặc Windows 11.
+
+1. Bấm phím Windows, gõ `PowerShell`, chuột phải vào kết quả, chọn **Run as administrator**, rồi bấm **Yes**.
+2. Dán lệnh sau rồi bấm Enter:
+   ```
+   wsl --install
+   ```
+   Đúng khi: máy tải Ubuntu về và báo cần khởi động lại.
+3. Khởi động lại máy. Cửa sổ Ubuntu sẽ tự mở. Nếu không thấy, bấm phím Windows, gõ `Ubuntu` rồi mở.
+4. Ubuntu hỏi tên và mật khẩu. Đặt tên viết thường, không dấu (ví dụ `lan`). Lúc gõ mật khẩu, màn hình không hiện
+   gì cả, đó là bình thường: cứ gõ rồi bấm Enter. Xong khi thấy dòng có dạng `lan@may:~$`.
+
+**Lỗi thường gặp**
+- Báo `not recognized` → Windows còn cũ: vào Settings → Windows Update, cập nhật rồi làm lại bước 2.
+- Lỗi có chữ `virtualization` → cần bật ảo hoá (Virtualization) trong BIOS của máy, rồi làm lại bước 2.
+
+**Sau đó:** luôn mở Ubuntu, cài và chạy Claude Code trong cửa sổ đó, rồi làm tiếp mục cài plugin ngay dưới đây
+giống hệt người dùng Mac.
+
 ### Cài vào Claude Code (khoảng 1 phút)
+Máy Windows: cài WSL trước, xem [mục trên](#cài-wsl-cho-máy-windows).
 ```
 /plugin marketplace add Toi-uu-token/toi-uu-token
 /plugin install toi-uu-token@toi-uu-token
@@ -96,7 +120,7 @@ Nên thêm `"cleanupPeriodDays": 365` để Claude Code không xoá lịch sử 
 | `TOI_UU_TOKEN_PLAN_STRICT=1` | – | soát kế hoạch chuyển sang CHẶN thay vì nhắc |
 | `TOI_UU_TOKEN_HOME` | `~/.claude/toi-uu-token` | nơi lưu bộ đệm và bản lưu trước khi nén |
 
-Cần Python 3.9+ (chỉ thư viện chuẩn). Chạy trên macOS/Linux; Windows dùng WSL.
+Cần Python 3.9+ (chỉ thư viện chuẩn). Chạy trên macOS/Linux; máy Windows cài WSL trước theo mục [Cài WSL cho máy Windows](#cài-wsl-cho-máy-windows).
 
 ## Kết quả đo — nói thật
 Trên máy một người dùng Claude Code nặng, token quy đổi mỗi lượt gọi công cụ giảm khoảng **30%**: 21,9k → 15,3k,
