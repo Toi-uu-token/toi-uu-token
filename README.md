@@ -87,7 +87,7 @@ Nên thêm `"cleanupPeriodDays": 365` để Claude Code không xoá lịch sử 
 |---|---|---|
 | `TOI_UU_TOKEN_OFF=1` | – | tắt mọi móc |
 | `TOI_UU_TOKEN_LANG=en` | tiếng Việt | câu máy hiện ra bằng tiếng Anh |
-| `TOI_UU_TOKEN_NO_…=1` | – | tắt từng móc (bảng trên); `TOI_UU_TOKEN_NO_DONATE=1` tắt dòng ủng hộ |
+| `TOI_UU_TOKEN_NO_…=1` | – | tắt từng móc (bảng trên); `TOI_UU_TOKEN_NO_DONATE=1` tắt dòng ủng hộ; `TOI_UU_TOKEN_NO_DAY7=1` tắt tin cảm ơn ngày thứ 7 |
 | `TOI_UU_TOKEN_BIG_BYTES` | 15000 | ngưỡng "file lớn" |
 | `TOI_UU_TOKEN_REREAD_BYTES` | 4000 | ngưỡng chặn đọc lại |
 | `TOI_UU_TOKEN_CALLS` / `TOI_UU_TOKEN_CTX` | 40 / 150000 | mốc nhắc bàn giao |
@@ -108,11 +108,14 @@ Chi tiết ở `MEASUREMENT.md`.
 
 ## 💛 Ủng hộ
 Gói này miễn phí và sẽ luôn miễn phí. Nếu nó giúp bạn dùng Claude lâu hơn, bạn có thể ủng hộ tuỳ tâm:
-- Trong nước, chuyển khoản VietQR: *(sắp có)*
+- Trong nước, quét mã VietQR (Techcombank, mọi app ngân hàng quét được):
+
+  <img src="assets/vietqr.jpg" alt="VietQR ủng hộ" width="260">
+
 - Từ nước ngoài, Ko-fi: *(sắp có)*
 
 Không ủng hộ cũng hoàn toàn ổn. Một ⭐ trên GitHub, hoặc chia sẻ cho người đang hết token, đã là quý lắm rồi.
-`/toi-uu-token:token-report` chỉ nhắc tới ủng hộ đúng 1 dòng, khi chính máy bạn đo thấy giảm ≥30%, tối đa 1 lần mỗi 30 ngày.
+Ngày thứ 7 sau khi cài, máy hiện 1 tin cảm ơn duy nhất (giới thiệu Mức 2 + dòng ủng hộ). `/toi-uu-token:token-report` chỉ nhắc tới ủng hộ đúng 1 dòng, khi chính máy bạn đo thấy giảm ≥30%, tối đa 1 lần mỗi 30 ngày.
 Tắt bằng `TOI_UU_TOKEN_NO_DONATE=1`.
 
 ## An toàn & riêng tư

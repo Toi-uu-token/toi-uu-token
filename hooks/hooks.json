@@ -119,6 +119,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/day7_note.py\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PreCompact": [
