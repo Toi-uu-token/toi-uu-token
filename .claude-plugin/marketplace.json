@@ -1,0 +1,16 @@
+{
+  "name": "toi-uu-token",
+  "owner": {
+    "name": "toi-uu-token"
+  },
+  "metadata": {
+    "description": "Chợ plugin cho gói Tối ưu token."
+  },
+  "plugins": [
+    {
+      "name": "toi-uu-token",
+      "source": "./",
+      "description": "Giúp lượt dùng Claude kéo dài hơn: chặn đọc file lớn, nhắc bàn giao, báo khung 5 giờ, lưu trước khi nén, thanh trạng thái % 5 giờ / tuần, /toi-uu-token:bat-dau, kỹ năng tiếng Việt."
+    }
+  ]
+}

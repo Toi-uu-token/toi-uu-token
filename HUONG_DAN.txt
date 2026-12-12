@@ -1,0 +1,73 @@
+TỐI ƯU TOKEN cho Claude Code — dùng Claude lâu hơn trước khi hết lượt + dựng đội AI cho dự án mới
+Dành cho người dùng Claude gói trả phí (Pro trở lên). Không làm cho tài khoản miễn phí.
+(Không hứa con số %: mỗi máy mỗi khác. Gõ /toi-uu-token:token-report để tự đo trên máy bạn.)
+
+⓪ BẠN LÀM VIỆC TRÊN MÁY TÍNH HAY ĐIỆN THOẠI?
+   1. Máy tính (tab Code trong app Claude, hoặc terminal gõ claude)   → làm mục ① bên dưới
+   2. Điện thoại, có máy tính ở nhà (KHUYÊN)  → cài 1 lần trên máy tính (mục ①), rồi làm ở bất cứ đâu:
+      máy tính gõ /rc → điện thoại mở app Claude → tab Code → chọn phiên có chấm xanh (máy tính phải bật)
+   3. Chỉ có điện thoại (không có máy tính) → không cần cài: chép "Câu D" trong CAI_DAT_1_CAU.md dán vào chat
+   (Claude Code trên web, claude.ai/code → "Câu C" cuối CAI_DAT_1_CAU.md, chỉ chép được kỹ năng)
+
+① CÀI (3 thao tác, ~1 phút) — Claude tự soi an toàn rồi tự cài
+1. Lưu file toi-uu-token-CAI-DAT.txt vào thư mục Downloads.
+2. Mở CAI_DAT_1_CAU.md, chép nguyên khối "Câu A", dán vào Claude Code, gửi.
+   Claude đọc file trước (có gọi mạng / xoá file / đụng mật khẩu không), báo món trùng với đồ bạn đã có.
+3. Đọc 5 dòng Claude báo → gõ "ok". Thấy 4 dấu ✅ là xong — Claude hỏi bạn gặp tình huống nào, gõ số (vd: 1 3).
+   Cần: macOS hoặc Linux, có python3 (Windows: dùng trong WSL). Chạy lại file = cập nhật.
+
+② HẰNG NGÀY — bạn sẽ thấy gì, làm gì
+• Hiểu 1 điều: limit tính theo TÀI KHOẢN, theo cửa sổ 5 giờ (+ 1 trần tuần). Mở phiên mới KHÔNG có thêm lượt —
+  chỉ làm mỗi thao tác rẻ hơn vì không phải gửi lại cả cuộc trò chuyện dài.
+• Dòng dưới cùng:  bước 12/40 · chat ~85 nghìn chữ · 5 giờ 42% · tuần 18% · ...
+  bước = số việc Claude đã làm trong phiên · chat = độ dài chat (càng dài, MỖI tin càng tốn)
+  5 giờ / tuần = hạn mức đã dùng bao nhiêu %.
+• Mỗi lần mở, máy báo khung 5 giờ: còn bao lâu, đã dùng bao nhiêu so với khung thường ngày của bạn.
+• Claude làm tới 40 bước hoặc chat quá dài → máy nhắc 1 lần (sau đó thanh dưới cùng hiện ⚠ bàn giao),
+  Claude tự ghi bàn giao. Bạn chỉ gõ:
+     /clear
+     rồi gõ: tiếp
+  Đây là thói quen tiết kiệm NHẤT.
+• Claude bị chặn đọc cả file lớn (>15KB): bình thường — Claude sẽ tự đọc từng đoạn. Bạn không phải làm gì.
+• Quay lại chat dài sau >1 tiếng → máy cảnh báo "phiên nguội". Gõ "bàn giao" → /clear → "tiếp" thay vì gõ tiếp.
+
+③ MỖI TUẦN (1 phút)
+Gõ  /toi-uu-token:token-report  → xem tuần này tốn ở đâu + 1 việc nên sửa. Chỉ sửa 1 việc mỗi tuần.
+
+④ 12 LUẬT (Claude đã được nạp sẵn; bạn chỉ cần nhớ ý)
+1. Mỗi phiên 1 việc; tới ~40 thao tác hoặc 150k thì bàn giao.
+2. Giữ phần nền nhỏ: CLAUDE.md ngắn, ít plugin/MCP không dùng.
+3. Không bắt Claude đọc nguyên file lớn — chỉ đoạn cần.
+4. Ảnh là thứ đắt nhất — chỉ gửi ảnh khi thật cần.
+5. Sửa file lớn bằng sửa từng đoạn, không viết lại cả file.
+6. Việc không phụ thuộc nhau thì làm cùng lúc.
+7. Không quay lại phiên dài đã nguội — bàn giao rồi mở phiên mới.
+8. Việc dễ dùng model/effort thấp; việc khó mới dùng cao.
+9. Để code tính số, không để Claude nhẩm.
+10. Đo mỗi tuần; một lỗi lặp lại lần 2 thì biến thành luật máy tự chặn.
+11. Limit là của tài khoản theo cửa sổ 5 giờ: việc nặng dồn vào đầu cửa sổ, đừng mở thêm phiên song song để "lách".
+12. Các bước nhỏ liền nhau thì gom vào 1 lệnh — mỗi lượt là 1 lần gửi lại cả cuộc trò chuyện.
+
+④b NGHĨ TRƯỚC, LÀM 1 LẦN (skill tu-duy-claude, tuỳ chọn)
+• Tin nhắn dài → Claude mở đầu "🧭 Tôi hiểu: …" ≤4 gạch. Sai ý thì sửa ngay, đỡ làm lại.
+• Kế hoạch có 3 dòng: ⚡ Vật lý (số đo trên 1 việc) · ✂️ Tối giản (bỏ gì) · ⚖️ 80/20 (nút thắt lớn nhất).
+• Định cài skill/plugin lạ? Nói "soi an toàn <đường dẫn>" trước khi cài.
+
+⑤ DỰNG ĐỘI AI CHO DỰ ÁN MỚI
+Khi bắt đầu dự án mới, gõ:  /toi-uu-token:dung-doi-ai   (hoặc nói "dựng đội AI cho dự án <tên>").
+• Claude hỏi bạn 4 câu MỘT lần (mục tiêu bằng số · trần tiền · thư mục · việc đầu tiên), câu nào cũng có
+  sẵn đáp án khuyên dùng — trả lời 1 chữ cũng được.
+• Claude tìm công cụ có sẵn trước, rồi dựng đội ≤3 vai: Não (phiên chính, nói chuyện với bạn) · Thợ (model
+  rẻ, làm việc đã rõ bước) · Kiểm (độc lập, tự tính lại số trước kết luận lớn) → trình kế hoạch ≤10 dòng,
+  bạn duyệt 1 lần → chạy thử 1 việc thật và đo: phút bạn bỏ ra · token · đạt/trượt.
+• 2 agent mẫu dùng được ngay ở mọi dự án: toi-uu-token:tho và toi-uu-token:kiem-tra.
+
+⑥ TẮT / GỠ
+• Tắt tạm cả gói:  thêm  export TOI_UU_TOKEN_OFF=1  vào ~/.zshrc rồi mở lại Terminal.
+• Tắt từng phần: TOI_UU_TOKEN_NO_BIGREAD · _NO_BUDGET · _NO_COLD · _NO_WINDOW · _NO_PRECOMPACT · _NO_BATCH ·
+  _NO_LOOPGUARD · _NO_RESTATE · _NO_PLANCHECK · _NO_EFFORT · _NO_DELEGATE · _NO_DONATE (=1). Danh sách đủ: README.md.
+• Gỡ hẳn:  bash ~/.toi-uu-token/tools/uninstall.sh
+• settings.json cũ của bạn được sao lưu cạnh file gốc (đuôi .bak-toi-uu-token-...).
+
+Chỉ chạy file cài nhận từ người bạn tin. File cài không gọi mạng.
+Gói chia sẻ miễn phí. Thấy có ích thì xem mục "Ủng hộ" trong README.md — tuỳ tâm, không bắt buộc.

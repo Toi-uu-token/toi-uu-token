@@ -1,0 +1,128 @@
+# Tối ưu token — dùng Claude lâu hết lượt
+
+Gói chia sẻ **miễn phí**, dành cho người dùng Claude **gói trả phí từ Pro trở lên** (~600k₫/tháng) — không làm cho
+tài khoản miễn phí. Hai kiểu người:
+1. **Mới lên gói trả phí** (chưa quen Claude Code, không biết code): dùng đúng ngay từ đầu, Claude ít làm sai ý.
+2. **Hay hết limit 5 giờ / chạm trần tuần** (Claude Code): chặn những chỗ đốt token lớn nhất, và cho bạn thấy
+   cửa sổ 5 giờ đã tiêu bao nhiêu.
+
+> **Bắt đầu ở đây:** mở **`CAI_DAT_1_CAU.md`** — 1 câu hỏi "Bạn làm việc trên máy tính hay điện thoại?" (① máy tính ·
+> ② điện thoại + máy tính ở nhà, làm ở bất cứ đâu · ③ chỉ điện thoại), chép 1 câu cho Claude tự soi an toàn rồi tự cài.
+> Cài xong Claude hỏi bạn 1 câu và đo luôn — không phải thoát app, không phải gõ lệnh.
+
+Chúng tôi không hứa con số % — mỗi máy mỗi khác. Tự đo bằng `/toi-uu-token:token-report` (lý do: `MEASUREMENT.md`).
+English: `README.en.md`.
+
+---
+
+## 🚪 Cửa 1 — Tôi mới lên gói trả phí
+
+👉 Mở **`CAI_DAT_1_CAU.md`**, trả lời 1 câu "máy tính hay điện thoại?":
+- Có máy tính → **Claude Code** (Câu A): máy tự nhắc, tự bàn giao, làm được cả từ điện thoại (`/rc`).
+- Chỉ có điện thoại (không có máy tính) → chép **Câu D**, dán vào chat mới, gửi. Không cài, không tải gì.
+
+Đọc thêm nếu muốn (không bắt buộc): `HIEU_LUOT_3_PHUT.md` · `BAN_GIAO_COPY_PASTE.md` · `BAT_DAU_5_PHUT.md` ·
+`CHUYEN_SANG_CLAUDE_CODE.md` (khi muốn chuyển sang Claude Code).
+
+---
+
+## 🚪 Cửa 2 — Tôi hết token nhanh
+
+### Hiểu 1 điều trước
+- **Limit tính theo TÀI KHOẢN**: một cửa sổ 5 giờ, cộng thêm một trần theo tuần. Mở chat mới hay phiên mới **không**
+  cho thêm ngân sách.
+- **Mỗi lượt, Claude gửi lại toàn bộ cuộc trò chuyện.** Phiên dài thì mỗi lượt sau đắt hơn lượt trước. Nên chia việc
+  thành phiên ngắn, giữ phần nền nhỏ, và đừng nhét cả file to vào cuộc trò chuyện.
+
+### Cài vào Claude Code (khoảng 1 phút)
+```
+/plugin marketplace add Toi-uu-token/toi-uu-token
+/plugin install toi-uu-token@toi-uu-token
+```
+Thoát Claude Code rồi mở lại là xong.
+
+**Không có mạng, hoặc muốn gửi cho bạn qua Messenger?**
+1. Gửi 2 file `dist/toi-uu-token-CAI-DAT.txt` và `CAI_DAT_1_CAU.md`.
+2. Người nhận chép "Câu A" dán vào Claude Code — Claude soi an toàn, chờ "ok" rồi cài.
+
+Bộ cài này còn tự gắn **thanh trạng thái**. Nếu cài tay, thêm dòng sau vào `~/.claude/settings.json`:
+```json
+"statusLine": {"type": "command", "command": "python3 /đường/dẫn/toi-uu-token/statusline/statusline.py"}
+```
+Thanh trạng thái hiện: `bước 12/40 · chat ~85 nghìn chữ · 5 giờ 42% · tuần 18% · model · effort`.
+Nên thêm `"cleanupPeriodDays": 365` để Claude Code không xoá lịch sử sau 30 ngày.
+
+### Máy tự làm gì (chạy ngoài model nên tốn 0 token)
+| Móc | Khi nào · làm gì | Tắt riêng |
+|---|---|---|
+| Chặn đọc file lớn | Claude định đọc nguyên file to (>15KB) hoặc đọc lại file chưa đổi → chặn, bảo đọc từng đoạn | `TOI_UU_TOKEN_NO_BIGREAD=1` |
+| Nhắc bàn giao | Claude làm tới 40 bước hoặc chat quá dài (150k) → Claude tự ghi bàn giao, bạn gõ `/clear` rồi `tiếp` | `TOI_UU_TOKEN_NO_BUDGET=1` |
+| Cảnh báo phiên nguội | Quay lại chat dài sau >1 giờ → báo tin kế tiếp sẽ đắt, nên bàn giao | `TOI_UU_TOKEN_NO_COLD=1` |
+| Khung 5 giờ | Mỗi lần mở: khung 5 giờ còn bao lâu, đã dùng bao nhiêu so với khung thường ngày của bạn | `TOI_UU_TOKEN_NO_WINDOW=1` |
+| Gõ "tiếp" là làm tiếp | Sau `/clear` (hoặc mở lại trong 12 giờ) tự nạp bàn giao → bạn chỉ gõ "tiếp" | `TOI_UU_TOKEN_NO_HANDOFFLOAD=1` |
+| Lưu trước khi nén | Trước khi Claude tự nén chat thì lưu ý chính của bạn; nén xong nạp lại | `TOI_UU_TOKEN_NO_PRECOMPACT=1` |
+| Gom lệnh | Claude làm lẻ từng lệnh ≥3 lần liền → nhắc gom lại | `TOI_UU_TOKEN_NO_BATCH=1` |
+| Chặn vòng chờ vô hạn | Chặn lệnh chờ có thể chạy mãi không dừng | `TOI_UU_TOKEN_NO_LOOPGUARD=1` |
+| Nhắc "🧭 Tôi hiểu" | Tin nhắn dài → Claude tóm ý bạn ≤4 gạch trước khi làm | `TOI_UU_TOKEN_NO_RESTATE=1` |
+| Soát kế hoạch | Kế hoạch thiếu 3 dòng ⚡ Vật lý · ✂️ Tối giản · ⚖️ 80/20 → Claude tự thêm | `TOI_UU_TOKEN_NO_PLANCHECK=1` |
+| Nhắc hạ mức suy nghĩ | Tin ngắn, việc nhẹ mà mức suy nghĩ đang cao nhất (xhigh/max) → nhắc bạn gõ `/effort medium` (≤1 lần/45 phút) | `TOI_UU_TOKEN_NO_EFFORT=1` |
+| Giao thợ rẻ | Claude sửa tới file thứ 5 trong phiên → nhắc giao phần đã rõ bước cho agent `tho` (model rẻ hơn) | `TOI_UU_TOKEN_NO_DELEGATE=1` |
+
+### Lệnh, skill, agent
+- `/toi-uu-token:bat-dau`: làm quen sau khi cài — 1 câu hỏi bạn gặp tình huống nào, đo tuần qua trên máy bạn,
+  báo máy đã tự lo gì cho đúng tình huống của bạn, bạn chỉ nhớ 1 việc, gợi ý tắt móc trùng với đồ bạn đã có.
+- `/handoff`: ít khi cần (máy đã tự bảo Claude ghi bàn giao) — gõ khi muốn chủ động lưu trước khi `/clear`.
+- `/toi-uu-token:token-report`: báo cáo theo tuần (tốn ở đâu, 1 việc nên sửa) và giữ sổ lịch sử.
+- Skill `toi-uu-token`: 12 luật, mỗi luật gồm làm gì · vì sao · số đo.
+- Skill `tu-duy-claude`: nghĩ trước, làm 1 lần (🧭 · diễn giải lại + A/B · hỏi gom 1 lần · kế hoạch ≤10 dòng ·
+  bỏ bớt trước khi thêm · soát 2 vòng).
+- Tải riêng (không nằm trong gói): `kiem-an-toan-skill.zip` — soi skill/plugin/MCP lạ **trước khi cài**. Chỉ đọc, không chạy gói.
+- Skill `dung-doi-ai` + agent `tho` (làm việc rõ bước, model rẻ) và `kiem-tra` (kiểm độc lập): dựng đội AI ≤3 vai
+  cho dự án mới.
+
+---
+
+## Tuỳ chỉnh / tắt
+| Biến môi trường | Mặc định | Ý nghĩa |
+|---|---|---|
+| `TOI_UU_TOKEN_OFF=1` | – | tắt mọi móc |
+| `TOI_UU_TOKEN_LANG=en` | tiếng Việt | câu máy hiện ra bằng tiếng Anh |
+| `TOI_UU_TOKEN_NO_…=1` | – | tắt từng móc (bảng trên); `TOI_UU_TOKEN_NO_DONATE=1` tắt dòng ủng hộ |
+| `TOI_UU_TOKEN_BIG_BYTES` | 15000 | ngưỡng "file lớn" |
+| `TOI_UU_TOKEN_REREAD_BYTES` | 4000 | ngưỡng chặn đọc lại |
+| `TOI_UU_TOKEN_CALLS` / `TOI_UU_TOKEN_CTX` | 40 / 150000 | mốc nhắc bàn giao |
+| `TOI_UU_TOKEN_COLD_MIN` / `TOI_UU_TOKEN_COLD_CTX` | 60 / 50000 | phiên nguội: phút nghỉ / ngữ cảnh tối thiểu |
+| `TOI_UU_TOKEN_RESTATE_CHARS` | 150 | tin dài bao nhiêu ký tự thì nhắc 🧭 |
+| `TOI_UU_TOKEN_PLAN_STRICT=1` | – | soát kế hoạch chuyển sang CHẶN thay vì nhắc |
+| `TOI_UU_TOKEN_HOME` | `~/.claude/toi-uu-token` | nơi lưu bộ đệm và bản lưu trước khi nén |
+
+Cần Python 3.9+ (chỉ thư viện chuẩn). Chạy trên macOS/Linux; Windows dùng WSL.
+
+## Kết quả đo — nói thật
+Trên máy một người dùng Claude Code nặng, token quy đổi mỗi lượt gọi công cụ giảm khoảng **30%**: 21,9k → 15,3k,
+đo cùng một cách, so 14/09–14/10 với 03–09/12/2026. Một phần mức giảm đến từ việc đổi model và đổi loại việc, không
+riêng do luật. Nếu chỉ tính trong cùng một dự án thì giảm 4%.
+
+Bản trước ghi −76%. Con số đó đã được kiểm lại, sai do lấy mốc từ một nguồn đếm trùng, nên đã **rút lại**.
+Chi tiết ở `MEASUREMENT.md`.
+
+## 💛 Ủng hộ
+Gói này miễn phí và sẽ luôn miễn phí. Nếu nó giúp bạn dùng Claude lâu hơn, bạn có thể ủng hộ tuỳ tâm:
+- Trong nước, chuyển khoản VietQR: *(sắp có)*
+- Từ nước ngoài, Ko-fi: *(sắp có)*
+
+Không ủng hộ cũng hoàn toàn ổn. Một ⭐ trên GitHub, hoặc chia sẻ cho người đang hết token, đã là quý lắm rồi.
+`/toi-uu-token:token-report` chỉ nhắc tới ủng hộ đúng 1 dòng, khi chính máy bạn đo thấy giảm ≥30%, tối đa 1 lần mỗi 30 ngày.
+Tắt bằng `TOI_UU_TOKEN_NO_DONATE=1`.
+
+## An toàn & riêng tư
+- Không gọi mạng. Các móc chỉ đọc lịch sử phiên trên máy bạn.
+- Mã nguồn mở, giấy phép MIT. Câu A bắt chính Claude của bạn đọc file cài trước (có gọi mạng / xoá file / đụng mật khẩu không) rồi mới cài.
+
+## Kiểm · Gỡ
+- Kiểm: `python3 tests/test_hooks.py`
+- Gỡ:
+  - Nếu cài bằng plugin: `/plugin uninstall toi-uu-token`.
+  - Nếu cài bằng file .txt: `bash ~/.toi-uu-token/tools/uninstall.sh`.
+  - Xoá dòng `statusLine` nếu bạn đã tự thêm.
+  - Sổ token nằm ở `~/.claude/token-ledger.csv`, xoá tuỳ ý.
