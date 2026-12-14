@@ -43,8 +43,9 @@ def main():
     eff = d.get('effort')
     if isinstance(eff, dict):
         eff = eff.get('level')
-    if eff:
-        out.append(str(eff))
+    if eff:  # chữ người dùng thấy phải tiếng Việt đời thường (14/12)
+        out.append(vi({'low': 'nghĩ nhanh', 'medium': 'nghĩ vừa', 'high': 'nghĩ kỹ', 'xhigh': 'nghĩ rất kỹ',
+                        'max': 'nghĩ tối đa'}.get(str(eff), str(eff)), str(eff)))
     rl = d.get('rate_limits') if isinstance(d.get('rate_limits'), dict) else {}
     for key, label in (('five_hour', vi('5 giờ', '5h')), ('seven_day', vi('tuần', 'wk'))):
         try:
@@ -52,11 +53,11 @@ def main():
         except (TypeError, ValueError, AttributeError):
             continue
         out.append(f'{label} {pct:.0f}%' + (' ⚠' if pct >= 90 else ''))
-    print(' · '.join(out) or 'toi-uu-token')
+    print(' · '.join(out) or vi('Tối ưu token', 'toi-uu-token'))
 
 
 if __name__ == '__main__':
     try:
         main()
     except Exception:
-        print('toi-uu-token')
+        print('Tối ưu token')

@@ -87,6 +87,15 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/handoff_load.py\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SessionStart": [

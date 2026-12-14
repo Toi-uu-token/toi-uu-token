@@ -10,7 +10,7 @@ import glob, json, os, sys, time
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _transcript import vi  # noqa: E402
+from _transcript import noi, vi  # noqa: E402
 
 WINDOW = timedelta(hours=5)
 DAYS = 8
@@ -171,8 +171,8 @@ def main():
     say = vi(f"Khung 5 giờ: {c['start'].astimezone():%H:%M} → {end.astimezone():%H:%M}, còn {left // 3600} giờ "
              f"{left % 3600 // 60:02d} phút{so_sanh}."
              + (' Mở phiên mới KHÔNG được thêm lượt — hạn mức tính chung cả tài khoản.' if first_today else ''), msg)
-    print(json.dumps({'systemMessage': say,
-                      'hookSpecificOutput': {'hookEventName': 'SessionStart', 'additionalContext': msg}}))
+    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'SessionStart', 'additionalContext': msg + noi(say)}},
+                     ensure_ascii=False))
 
 
 if __name__ == '__main__':

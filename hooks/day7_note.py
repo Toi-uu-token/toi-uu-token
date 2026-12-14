@@ -11,7 +11,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _transcript import vi  # noqa: E402
+from _transcript import noi, vi  # noqa: E402
 
 DAYS = 7
 QR = 'https://raw.githubusercontent.com/Toi-uu-token/toi-uu-token/main/assets/vietqr.jpg'
@@ -69,7 +69,9 @@ def main():
         open(shown, 'w').write(str(int(time.time())))
     except OSError:
         return
-    print(json.dumps({'systemMessage': note(os.environ.get('TOI_UU_TOKEN_NO_DONATE') != '1')}, ensure_ascii=False))
+    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'SessionStart', 'additionalContext':
+                      '[toi-uu-token] One-time note (show it once, then carry on with what the user asks).' +
+                      noi(note(os.environ.get('TOI_UU_TOKEN_NO_DONATE') != '1'))}}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

@@ -89,13 +89,7 @@ def main():
     if os.environ.get('TOI_UU_TOKEN_PLAN_STRICT') == '1':
         sys.stderr.write(msg + '\n')
         sys.exit(2)
-    short = [m.split(' line')[0] for m in missing]
-    ten = {'⚡ Physics': '⚡ Vật lý', '✂️ Simplify': '✂️ Tối giản'}
-    say = vi('Tối ưu token: Claude sẽ thêm vài dòng cân nhắc (' + ', '.join(ten.get(x, x) for x in short) +
-             ') để kế hoạch gọn hơn',
-             'toi-uu-token: plan is missing ' + ', '.join(short))
-    print(json.dumps({'systemMessage': say,
-                      'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'additionalContext': msg}},
+    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'additionalContext': msg}},
                      ensure_ascii=False))
 
 

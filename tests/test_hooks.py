@@ -10,8 +10,8 @@ PY = sys.executable
 
 def run(script, ev, env=None):
     e = dict(os.environ)
-    e.pop('TOI_UU_TOKEN_OFF', None)
-    e.pop('TOI_UU_TOKEN_LANG', None)
+    for k in [k for k in e if k.startswith('TOI_UU_TOKEN_') or k == 'CLAUDE_CODE_AUTO_COMPACT_WINDOW']:
+        e.pop(k)                                   # the developer's own switches must not leak into tests
     e.update(env or {})
     r = subprocess.run([PY, script], input=json.dumps(ev), capture_output=True, text=True, env=e, timeout=30)
     return r.returncode, r.stdout, r.stderr
@@ -31,6 +31,11 @@ def transcript(path, ctx, minutes_ago):
     with open(path, 'w') as f:
         f.write(json.dumps({'type': 'user', 'message': {'role': 'user', 'content': 'hi'}}) + '\n')
         f.write(json.dumps(line) + '\n')
+
+
+def seen(o):
+    """Câu người dùng thấy = phần Claude được dặn nói (14/12: không còn systemMessage)."""
+    return json.loads(o)['hookSpecificOutput']['additionalContext'].split('[tell the user]', 1)[1]
 
 
 class Base(unittest.TestCase):
@@ -109,16 +114,20 @@ class SessionBudget(Base):
         outs = [run(self.S, self.ev(), {'TOI_UU_TOKEN_CALLS': '3'})[1] for _ in range(4)]
         self.assertEqual([bool(o.strip()) for o in outs], [False, False, True, False])
         self.assertIn('HANDOFF', json.loads(outs[2])['hookSpecificOutput']['additionalContext'])
-        self.assertIn('Claude đã làm 3 bước trong phiên này', json.loads(outs[2])['systemMessage'])   # R1
-        self.assertNotIn('lượt', json.loads(outs[2])['systemMessage'])
-        self.assertIn('/clear rồi gõ: tiếp', json.loads(outs[2])['systemMessage'])
+        self.assertIn('Claude đã làm 3 bước trong phiên này', seen(outs[2]))   # R1
+        self.assertNotIn('lượt', seen(outs[2]))
+        self.assertIn('/clear rồi gõ: tiếp', seen(outs[2]))
+        o = json.loads(run(self.S, dict(self.ev(), session_id=self.sid + '-auto'),
+                           {'TOI_UU_TOKEN_CALLS': '1', 'CLAUDE_CODE_AUTO_COMPACT_WINDOW': '170000'})[1])
+        self.assertIn('không cần /clear', o['hookSpecificOutput']['additionalContext'].split('[tell the user]', 1)[1])                         # auto-compaction: no /clear
+        self.assertIn('HANDOFF.md', o['hookSpecificOutput']['additionalContext'])
 
     def test_user_sees_nudge_once_per_session(self):
         # Y1: lần nhắc thứ 2 (bước 6) chỉ còn additionalContext cho Claude, không hiện lại cho người dùng
         outs = [run(self.S, self.ev(), {'TOI_UU_TOKEN_CALLS': '3'})[1] for _ in range(6)]
-        self.assertIn('systemMessage', json.loads(outs[2]))
+        self.assertIn('[tell the user]', outs[2])
         j = json.loads(outs[5])
-        self.assertNotIn('systemMessage', j)
+        self.assertNotIn('[tell the user]', j['hookSpecificOutput']['additionalContext'])
         self.assertIn('HANDOFF', j['hookSpecificOutput']['additionalContext'])
         self.assertIn('already saw', j['hookSpecificOutput']['additionalContext'])
 
@@ -128,8 +137,8 @@ class SessionBudget(Base):
         o1 = run(self.S, self.ev(tp))[1]
         o2 = run(self.S, self.ev(tp))[1]
         self.assertIn('160k', json.loads(o1)['hookSpecificOutput']['additionalContext'])
-        self.assertIn('chat đã quá dài', json.loads(o1)['systemMessage'])   # R3: không nói "ngữ cảnh 160k"
-        self.assertNotIn('160k', json.loads(o1)['systemMessage'])
+        self.assertIn('chat đã quá dài', seen(o1))   # R3: không nói "ngữ cảnh 160k"
+        self.assertNotIn('160k', seen(o1))
         self.assertEqual(o2.strip(), '')
 
     def test_off_switch(self):
@@ -149,13 +158,13 @@ class ColdSession(Base):
     def test_warns_when_cold_and_big(self):
         rc, out, _ = self.go(120_000, 90)
         self.assertEqual(rc, 0)
-        say = json.loads(out)['systemMessage']
+        say = seen(out)
         self.assertIn('nghỉ 90 phút', say)
         self.assertIn('/clear', say)
         self.assertIn('chat đang dài', say)                      # R3: không làm người dùng lo "giá đầy đủ"
         for bad in ('giá đầy đủ', '120k', 'tính lại'):
             self.assertNotIn(bad, say)
-        self.assertIn('idle', json.loads(self.go(120_000, 90, {'TOI_UU_TOKEN_LANG': 'en'})[1])['systemMessage'])
+        self.assertIn('idle', seen(self.go(120_000, 90, {'TOI_UU_TOKEN_LANG': 'en'})[1]))
 
     def test_quiet_when_recent(self):
         self.assertEqual(self.go(120_000, 5)[1].strip(), '')
@@ -278,9 +287,11 @@ class HandoffLoad(Base):
     def test_loads_once_after_clear(self):
         write(os.path.join(self.d, 'HANDOFF.md'), 'Goal: x\nNext: run step 3\n')
         o1 = run(self.S, self.ev(), self.env())[1]
+        self.assertNotIn('systemMessage', json.loads(o1))                                 # silent: no line on screen
         ctx = json.loads(o1)['hookSpecificOutput']['additionalContext']
         self.assertIn('Next: run step 3', ctx)
         self.assertIn('tiếp', ctx)
+        self.assertIn('Đã nạp bàn giao', ctx)
         self.assertEqual(run(self.S, self.ev('startup'), self.env())[1].strip(), '')   # same file -> not again
         write(os.path.join(self.d, 'HANDOFF.md'), 'Next: step 4\n')
         os.utime(os.path.join(self.d, 'HANDOFF.md'), (time.time() + 5, time.time() + 5))
@@ -297,6 +308,42 @@ class HandoffLoad(Base):
         self.assertEqual(run(self.S, self.ev('resume'), self.env())[1].strip(), '')      # resume keeps its context
         self.assertEqual(run(self.S, self.ev(), self.env(TOI_UU_TOKEN_NO_HANDOFFLOAD='1'))[1].strip(), '')
 
+    def up(self, prompt, sid=None):
+        return {'hook_event_name': 'UserPromptSubmit', 'prompt': prompt, 'session_id': sid or self.sid, 'cwd': self.d}
+
+    def test_defer_loads_only_on_go_ahead(self):
+        write(os.path.join(self.d, 'HANDOFF.md'), 'Next: run step 3\n')
+        e = self.env(TOI_UU_TOKEN_HANDOFF_DEFER='1')
+        self.assertEqual(run(self.S, self.ev(), e)[1].strip(), '')                       # /clear: nothing yet
+        self.assertEqual(run(self.S, self.up('sửa lỗi nút đăng nhập giúp tôi với nhé'), e)[1].strip(), '')
+        self.assertEqual(run(self.S, self.up('tiếp'), e)[1].strip(), '')                 # only the FIRST message counts
+        run(self.S, dict(self.ev(), session_id='one'), e)
+        self.assertIn('run step 3', run(self.S, self.up('t', 'one'), e)[1])             # "t" = tiếp (1 chữ)
+        os.utime(os.path.join(self.d, 'HANDOFF.md'), (time.time() + 9, time.time() + 9))  # new handoff for the rest
+        run(self.S, dict(self.ev(), session_id='other'), e)                               # right tab still gets it
+        o = json.loads(run(self.S, self.up('Tiếp.', 'other'), e)[1])
+        self.assertNotIn('systemMessage', o)
+        self.assertEqual(o['hookSpecificOutput']['hookEventName'], 'UserPromptSubmit')
+        self.assertIn('run step 3', o['hookSpecificOutput']['additionalContext'])
+        run(self.S, dict(self.ev(), session_id='third'), e)                               # consumed -> not again
+        self.assertEqual(run(self.S, self.up('t', 'third'), e)[1].strip(), '')
+        self.assertEqual(run(self.S, self.up('tiếp', 'third'), e)[1].strip(), '')
+
+    def test_prompt_hook_idle_without_defer(self):
+        write(os.path.join(self.d, 'HANDOFF.md'), 'Next: x\n')
+        self.assertEqual(run(self.S, self.up('tiếp'), self.env())[1].strip(), '')
+
+
+
+class KhongSystemMessage(unittest.TestCase):
+    """14/12: systemMessage hiện kèm tiền tố tiếng Anh "SessionStart:clear says:", khung ``` vỡ, điện thoại không
+    chép được -> CẤM trong mọi móc; câu cho người dùng đi qua noi() để Claude tự nói bằng chữ thường."""
+    def test_khong_systemMessage(self):
+        d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'hooks')
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.py'):
+                code = re.sub(r'""".*?"""', '', open(os.path.join(d, f), encoding='utf-8').read(), flags=re.S)
+                self.assertNotIn("'systemMessage'", code, f)
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)

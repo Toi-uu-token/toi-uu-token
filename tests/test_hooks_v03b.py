@@ -34,6 +34,11 @@ def transcript(path, entries):
                           'cache_read_input_tokens': 0}}}) + '\n')
 
 
+def seen(o):
+    """Câu người dùng thấy = phần Claude được dặn nói (14/12: không còn systemMessage)."""
+    return json.loads(o)['hookSpecificOutput']['additionalContext'].split('[tell the user]', 1)[1]
+
+
 class WindowBudget(unittest.TestCase):
     S = os.path.join(H, 'window_budget.py')
 
@@ -56,23 +61,23 @@ class WindowBudget(unittest.TestCase):
         self.assertIn('0.00M weighted', msg)       # 100+500+200 = 800
         self.assertIn('median per window 0.00M', msg)
         self.assertIn('per account', msg)
-        say = json.loads(out)['systemMessage']           # user-facing: Vietnamese by default
+        say = seen(out)           # user-facing: Vietnamese by default
         self.assertIn('Khung 5 giờ', say)
         self.assertNotIn('lượt,', say)                    # R1: bỏ "đã dùng X lượt, Y triệu token"
         self.assertNotIn('triệu', say)
         self.assertIn('khung bình thường của bạn', say)   # so với khung thường ngày (có lịch sử)
         self.assertIn('tài khoản', say)
         _, again, _ = run(self.S, {}, {'CLAUDE_CONFIG_DIR': self.d})
-        self.assertNotIn('Mở phiên mới', json.loads(again)['systemMessage'])   # Y1: 1 lần/ngày
+        self.assertNotIn('Mở phiên mới', seen(again))   # Y1: 1 lần/ngày
         _, out_en, _ = run(self.S, {}, {'CLAUDE_CONFIG_DIR': self.d, 'TOI_UU_TOKEN_LANG': 'en'})
-        self.assertIn('2 API calls', json.loads(out_en)['systemMessage'])
+        self.assertIn('2 API calls', seen(out_en))
 
     def test_cache_second_run_same(self):
         transcript(os.path.join(self.p, 'new.jsonl'), [(1, 'b', 100, 100), (0, 'c', 200, 0)])
         _, out1, _ = run(self.S, {}, {'CLAUDE_CONFIG_DIR': self.d})
         self.assertTrue(os.path.exists(os.path.join(self.d, 'toi-uu-token', 'window-cache.json')))
         _, out2, _ = run(self.S, {}, {'CLAUDE_CONFIG_DIR': self.d})
-        strip = lambda o: json.loads(o)['hookSpecificOutput']['additionalContext'].split(' left · ')[1]
+        strip = lambda o: json.loads(o)['hookSpecificOutput']['additionalContext'].split('[tell the user]')[0].split(' left · ')[1]
         self.assertEqual(strip(out1), strip(out2))
 
     def test_empty_dir(self):
@@ -131,7 +136,7 @@ class PlanCheck(unittest.TestCase):
         self.assertEqual(rc, 0)
         j = json.loads(out)
         self.assertIn('80/20', j['hookSpecificOutput']['additionalContext'])
-        self.assertIn('thêm vài dòng cân nhắc', j['systemMessage'])
+        self.assertNotIn('systemMessage', j)
         self.assertIn('Vật lý', j['hookSpecificOutput']['additionalContext'])   # Y7: dòng viết bằng tiếng người dùng
 
     def test_strict_blocks(self):
@@ -160,13 +165,13 @@ class StatuslineRate(unittest.TestCase):
 
     def test_without_rate_limits(self):
         rc, out, _ = run(self.S, {'effort': 'high'})
-        self.assertEqual(out.strip(), 'high')
+        self.assertEqual(out.strip(), 'nghĩ kỹ')   # 14/12: chữ người dùng thấy = tiếng Việt
         self.assertNotIn('5 giờ', out)
 
     def test_partial_and_garbage(self):
         self.assertIn('tuần 10%', run(self.S, {'rate_limits': {'seven_day': {'used_percentage': 10}}})[1])
         rc, out, _ = run(self.S, {'rate_limits': 'x'})
-        self.assertEqual((rc, out.strip()), (0, 'toi-uu-token'))
+        self.assertEqual((rc, out.strip()), (0, 'Tối ưu token'))
 
 
 if __name__ == '__main__':

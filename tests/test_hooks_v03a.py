@@ -9,8 +9,8 @@ PY = sys.executable
 
 def run(script, ev, env=None):
     e = dict(os.environ)
-    for k in ('TOI_UU_TOKEN_OFF', 'TOI_UU_TOKEN_NO_PRECOMPACT', 'TOI_UU_TOKEN_NO_BATCH', 'TOI_UU_TOKEN_NO_LOOPGUARD', 'TOI_UU_TOKEN_LANG'):
-        e.pop(k, None)
+    for k in [k for k in e if k.startswith('TOI_UU_TOKEN_') or k == 'CLAUDE_CODE_AUTO_COMPACT_WINDOW']:
+        e.pop(k)
     e.update(env or {})
     r = subprocess.run([PY, script], input=json.dumps(ev), capture_output=True, text=True, env=e, timeout=30)
     return r.returncode, r.stdout, r.stderr

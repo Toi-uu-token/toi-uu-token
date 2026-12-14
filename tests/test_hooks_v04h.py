@@ -27,7 +27,7 @@ class EffortNudge(unittest.TestCase):
         sid, tp = self.sid(), self.tp('xhigh')
         rc, out = run('effort_nudge.py', {'prompt': 'ok', 'transcript_path': tp, 'session_id': sid})
         self.assertEqual(rc, 0)
-        self.assertIn('/effort medium', out)
+        self.assertIn('/effort high', out)
         self.assertIn('đỡ tốn lượt', out)
         self.assertEqual(run('effort_nudge.py', {'prompt': 'tiếp', 'transcript_path': tp, 'session_id': sid})[1], '')
 

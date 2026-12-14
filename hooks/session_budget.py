@@ -8,7 +8,7 @@ Repeats every further 40 calls. Disable: TOI_UU_TOKEN_OFF=1 or TOI_UU_TOKEN_NO_B
 import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _transcript import last_usage, vi  # noqa: E402
+from _transcript import last_usage, noi, vi  # noqa: E402
 
 CALLS = int(os.environ.get('TOI_UU_TOKEN_CALLS', 40))
 CTX = int(os.environ.get('TOI_UU_TOKEN_CTX', 150_000))
@@ -56,16 +56,24 @@ def main():
         return
     msg = (f'[toi-uu-token] This session has reached {why}. Every further turn re-pays the whole context. '
            'Finish the current small step, then write a <=10-line HANDOFF.md (goal, done + key numbers, state, '
-           'exact next step) and tell the user, in their language: "/clear rồi gõ: tiếp" (English: "/clear, then type: continue"). '
+           'exact next step) and tell the user, in their language: "/clear rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở" (English: "/clear, then type: continue"). '
            'The handoff_load hook reloads HANDOFF.md after /clear, so nothing needs to be pasted.')
+    auto = bool(os.environ.get('CLAUDE_CODE_AUTO_COMPACT_WINDOW'))
+    if auto:
+        msg = (f'[toi-uu-token] This session has reached {why}. Auto-compaction is on: no /clear needed. Finish the '
+               'current small step, then write a <=10-line HANDOFF.md (goal, done + key numbers, state, exact next step) '
+               'so the work survives the compaction, and keep going. Tell the user at most one short line, in their '
+               'language: "máy tự nén, không cần /clear" (English: "auto-compaction on, no /clear needed").')
     out = {'hookSpecificOutput': {'hookEventName': 'PostToolUse', 'additionalContext': msg}}
     if said:
         out['hookSpecificOutput']['additionalContext'] += (' The user already saw this tip once in this session — '
                                                             'mention it in one short line at most.')
     else:
-        out['systemMessage'] = vi(f'Tối ưu token: {why_vi}. Claude sẽ tự ghi bàn giao — xong bạn gõ /clear rồi gõ: tiếp',
-                                  f'toi-uu-token: {why} — time to hand off and /clear.')
-    print(json.dumps(out))
+        out['hookSpecificOutput']['additionalContext'] += noi(vi(f'Tối ưu token: {why_vi}. Máy sẽ tự nén, bạn không cần /clear.',
+                                   f'toi-uu-token: {why} — auto-compaction on, no /clear needed.') if auto else
+                                vi(f'Tối ưu token: {why_vi}. Claude sẽ tự ghi bàn giao — xong bạn gõ /clear rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở',
+                                   f'toi-uu-token: {why} — time to hand off and /clear.'))
+    print(json.dumps(out, ensure_ascii=False))
 
 
 if __name__ == '__main__':

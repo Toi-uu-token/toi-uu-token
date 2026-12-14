@@ -9,7 +9,7 @@ import json, os, sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _transcript import last_usage, vi  # noqa: E402
+from _transcript import last_usage, noi, vi  # noqa: E402
 
 MINUTES = int(os.environ.get('TOI_UU_TOKEN_COLD_MIN', 60))
 MIN_CTX = int(os.environ.get('TOI_UU_TOKEN_COLD_CTX', 50_000))
@@ -32,11 +32,11 @@ def main():
            f'so this message re-pays all {ctx // 1000}k at full price. Cheaper: ask for a handoff note, /clear, '
            'and resume from the note.')
     say = vi(f'Tối ưu token: bạn nghỉ {idle:.0f} phút, chat đang dài — tin này tốn lượt gấp nhiều lần bình thường. '
-             'Đỡ tốn: gõ "bàn giao", rồi /clear, rồi gõ: tiếp', msg)
-    print(json.dumps({'systemMessage': say,
-                      'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit',
+             'Đỡ tốn: gõ "bàn giao", rồi /clear, rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở', msg)
+    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit',
                                              'additionalContext': '[toi-uu-token] ' + msg +
-                                             ' If the user wants to continue anyway, keep this turn short.'}}))
+                                             ' If the user wants to continue anyway, keep this turn short.' + noi(say)}},
+                     ensure_ascii=False))
 
 
 if __name__ == '__main__':

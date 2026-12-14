@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""toi-uu-token: light message while thinking effort is xhigh/max -> one plain line suggesting /effort medium (UserPromptSubmit).
+"""toi-uu-token: light message while thinking effort is xhigh/max -> one plain line suggesting /effort high (UserPromptSubmit).
 
 Hooks cannot change the model or effort; only the user can (type /effort). So this hook only READS the effort the
 session is running at (each assistant line in the transcript carries `effort`) and speaks when it is mismatched:
@@ -60,8 +60,8 @@ def main():
     if eff not in HIGH or said_recently(str(d.get('session_id') or '')):
         return
     en = os.environ.get('TOI_UU_TOKEN_LANG') == 'en'
-    line = ('⚙️ Light task — type /effort medium (Claude thinks less deeply, uses less of your limit).' if en else
-            '⚙️ Việc nhẹ — gõ /effort medium (Claude bớt nghĩ sâu, đỡ tốn lượt).')
+    line = ('⚙️ Light task — type /effort high (Claude thinks less deeply, uses less of your limit).' if en else
+            '⚙️ Việc nhẹ — gõ /effort high (Claude bớt nghĩ sâu, đỡ tốn lượt).')
     msg = ('[toi-uu-token] Short, light message while thinking effort is %s. Answer normally; end your reply with this '
            'exact line in the user\'s language: "%s"' % (eff, line))
     print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': msg}},

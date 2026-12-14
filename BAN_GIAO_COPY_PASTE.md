@@ -3,7 +3,7 @@
 > Chat càng dài, mỗi tin càng tốn lượt (xem `HIEU_LUOT_3_PHUT.md`). Cách chữa: nhờ Claude tóm lại trong 10 dòng,
 > rồi dán sang chat mới. Chỉ 1 lần chép, 1 lần dán.
 >
-> - **Claude Code + gói Tối ưu token:** khỏi đọc trang này — máy tự nhắc, Claude tự ghi bàn giao, bạn gõ `/clear` rồi gõ `tiếp`.
+> - **Claude Code + gói Tối ưu token:** khỏi đọc trang này — máy tự nhắc, Claude tự ghi bàn giao, bạn gõ `/clear` rồi gõ `tiếp` (hoặc chỉ `t`).
 > - **App chat đã dán Câu D** (`CAI_DAT_1_CAU.md`): Claude tự viết khối BÀN GIAO khi chat dài → bấm Copy → dán sang chat mới.
 > - Chưa dán Câu D → làm 3 bước dưới.
 

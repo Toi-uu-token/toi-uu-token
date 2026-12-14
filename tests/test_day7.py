@@ -5,6 +5,11 @@ from test_hooks import run, H
 S = os.path.join(H, 'day7_note.py')
 
 
+def seen(o):
+    """Câu người dùng thấy = phần Claude được dặn nói (14/12: không còn systemMessage)."""
+    return json.loads(o)['hookSpecificOutput']['additionalContext'].split('[tell the user]', 1)[1]
+
+
 class Day7(unittest.TestCase):
     def setUp(self):
         self.h = tempfile.mkdtemp()
@@ -31,13 +36,13 @@ class Day7(unittest.TestCase):
     def test_day7_shows_once(self):
         self.out(); self.age(7.1)
         o = self.out()
-        msg = json.loads(o)['systemMessage']
+        msg = seen(o)
         self.assertIn('Mức 2', msg); self.assertIn('vietqr.jpg', msg)
         self.assertEqual(self.out().strip(), '')
 
     def test_no_donate_drops_qr(self):
         self.out(); self.age(8)
-        msg = json.loads(self.out(TOI_UU_TOKEN_NO_DONATE='1'))['systemMessage']
+        msg = seen(self.out(TOI_UU_TOKEN_NO_DONATE='1'))
         self.assertNotIn('vietqr', msg); self.assertIn('Mức 2', msg)
 
     def test_off_and_resume(self):

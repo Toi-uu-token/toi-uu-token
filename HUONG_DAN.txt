@@ -26,7 +26,7 @@ Dành cho người dùng Claude gói trả phí (Pro trở lên). Không làm ch
 • Claude làm tới 40 bước hoặc chat quá dài → máy nhắc 1 lần (sau đó thanh dưới cùng hiện ⚠ bàn giao),
   Claude tự ghi bàn giao. Bạn chỉ gõ:
      /clear
-     rồi gõ: tiếp
+     rồi gõ: tiếp   (hoặc chỉ gõ t) để làm tiếp việc đang dở
   Đây là thói quen tiết kiệm NHẤT.
 • Claude bị chặn đọc cả file lớn (>15KB): bình thường — Claude sẽ tự đọc từng đoạn. Bạn không phải làm gì.
 • Quay lại chat dài sau >1 tiếng → máy cảnh báo "phiên nguội". Gõ "bàn giao" → /clear → "tiếp" thay vì gõ tiếp.
