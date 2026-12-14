@@ -138,7 +138,6 @@ Gói này miễn phí và sẽ luôn miễn phí. Nếu nó giúp bạn dùng Cl
 
 - Từ nước ngoài, Ko-fi: *(sắp có)*
 
-Không ủng hộ cũng hoàn toàn ổn. Một ⭐ trên GitHub, hoặc chia sẻ cho người đang hết token, đã là quý lắm rồi.
 Ngày thứ 7 sau khi cài, máy hiện 1 tin cảm ơn duy nhất (giới thiệu [Mức 2](https://github.com/Toi-uu-token/toi-uu-token-muc2) + dòng ủng hộ). `/toi-uu-token:token-report` chỉ nhắc tới ủng hộ đúng 1 dòng, khi chính máy bạn đo thấy giảm ≥30%, tối đa 1 lần mỗi 30 ngày.
 Tắt bằng `TOI_UU_TOKEN_NO_DONATE=1`.
 

@@ -43,8 +43,8 @@ def note(donate=True):
     ]
     if donate:
         lines_vi.append('• Nếu thấy tiết kiệm token có ích, giải quyết được phần nào vấn đề của bạn, bạn có thể ủng hộ '
-                        'tuỳ hỉ qua VietQR: ' + QR + ' — không ủng hộ cũng hoàn toàn ổn, một ⭐ GitHub là quý lắm rồi.')
-        lines_en.append('• If it helped, optional support (VietQR): ' + QR + ' — a GitHub ⭐ is just as welcome.')
+                        'tuỳ hỉ qua VietQR: ' + QR)
+        lines_en.append('• If it helped, optional support (VietQR): ' + QR)
     lines_vi.append('(Tin này chỉ hiện 1 lần.)')
     lines_en.append('(Shown once.)')
     return vi('\n'.join(lines_vi), '\n'.join(lines_en))
