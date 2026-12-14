@@ -57,6 +57,7 @@ def main():
     msg = (f'[toi-uu-token] This session has reached {why}. Every further turn re-pays the whole context. '
            'Finish the current small step, then write a <=10-line HANDOFF.md (goal, done + key numbers, state, '
            'exact next step) and tell the user, in their language: "/clear rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở" (English: "/clear, then type: continue"). '
+           'End your reply with the command `/clear` ALONE in its own fenced code block (the phone app then shows a Copy button), and right under it one line: "Phiên mới gõ: t" (English: "New session: type t"). '
            'The handoff_load hook reloads HANDOFF.md after /clear, so nothing needs to be pasted.')
     auto = bool(os.environ.get('CLAUDE_CODE_AUTO_COMPACT_WINDOW'))
     if auto:

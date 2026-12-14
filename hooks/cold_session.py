@@ -30,7 +30,7 @@ def main():
         return
     msg = (f'toi-uu-token: this session was idle {idle:.0f} min with {ctx // 1000}k context — the cache has expired, '
            f'so this message re-pays all {ctx // 1000}k at full price. Cheaper: ask for a handoff note, /clear, '
-           'and resume from the note.')
+           'and resume from the note. If the user agrees, write the note, then End your reply with the command `/clear` ALONE in its own fenced code block (the phone app then shows a Copy button), and right under it one line: "Phiên mới gõ: t" (English: "New session: type t"). ')
     say = vi(f'Tối ưu token: bạn nghỉ {idle:.0f} phút, chat đang dài — tin này tốn lượt gấp nhiều lần bình thường. '
              'Đỡ tốn: gõ "bàn giao", rồi /clear, rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở', msg)
     print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit',
