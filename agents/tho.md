@@ -1,6 +1,6 @@
 ---
 name: tho
-description: Thợ (model rẻ) — làm việc CƠ HỌC đã rõ từng bước, có ghi/sửa file (sửa/dời/xoá file theo chỉ dẫn, sửa JSON, chạy script có sẵn, commit khi được dặn). Phiên chính tự giao khi việc cần ≥5 lượt tool đã rõ bước, hoặc context chính ≥100k và ≥3 lượt. KHÔNG nhận việc cần phán đoán (kết luận số liệu, thiết kế, quyết định tiền bạc, việc không đảo ngược) hay chỉ tra cứu (dùng Explore).
+description: Thợ (model rẻ) — làm việc CƠ HỌC đã rõ từng bước, có ghi/sửa file (sửa/dời/xoá file theo chỉ dẫn, sửa JSON, chạy script có sẵn, commit khi được dặn). Phiên chính tự giao khi việc cần ≥5 lượt tool đã rõ bước, hoặc context chính ≥100k và ≥3 lượt. KHÔNG nhận việc cần phán đoán (kết luận số liệu, thiết kế, quyết định tiền bạc, việc không đảo ngược) hay chỉ tra cứu (dùng Explore). Nếu dự án đã có agent thợ riêng (vd. tho-sonnet trong .claude/agents) thì giao cho agent riêng đó, không dùng bản này.
 model: sonnet
 effort: low
 tools: ["Bash", "Read", "Edit", "Write", "Grep", "Glob"]

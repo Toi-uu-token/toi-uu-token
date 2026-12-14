@@ -1,6 +1,6 @@
 ---
 name: dung-doi-ai
-description: Dựng đội AI agent + kỹ năng cho một DỰ ÁN / LĨNH VỰC MỚI từ số 0 (kể cả tự viết skill khi tìm không ra), ít vai nhất mà vẫn hiệu quả. Dùng khi người dùng nói "dự án mới", "lĩnh vực mới", "dựng đội AI", "lập đội agent", "set up agent team", hoặc gõ /dung-doi-ai. Cũng dùng khi người dùng bảo "chia kỹ năng / cách tư duy cho đội AI dự án khác" (đội đã có → chỉ làm §7).
+description: Dựng đội AI agent + kỹ năng cho một DỰ ÁN / LĨNH VỰC MỚI từ số 0 (kể cả tự viết skill khi tìm không ra), ít vai nhất mà vẫn hiệu quả. Dùng khi người dùng nói "dự án mới", "lĩnh vực mới", "dựng đội AI", "lập đội agent", "set up agent team", hoặc gõ /dung-doi-ai. Cũng dùng khi người dùng bảo "chia kỹ năng / cách tư duy cho đội AI dự án khác" (đội đã có → chỉ làm §7). Nếu người dùng đã có skill dung-doi-ai riêng (trong ~/.claude/skills) thì dùng bản riêng đó, bỏ qua bản này.
 ---
 
 # Dựng đội AI cho dự án mới

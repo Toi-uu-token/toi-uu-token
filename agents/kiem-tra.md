@@ -1,6 +1,6 @@
 ---
 name: kiem-tra
-description: Người kiểm tra ĐỘC LẬP cho kết luận lớn (giữ/bỏ một phương án, khoá đặc tả, con số dùng để quyết tiền hoặc việc không đảo ngược). Nhận câu kết luận + số chính + đường dẫn dữ liệu GỐC + file đặc tả; KHÔNG nhận lập luận của tác giả. Tự viết code tính lại số, soát 9 kiểu lỗi hay gặp. Đắt (40–100k token/lần) — chỉ dùng cho kết luận lớn thật.
+description: Người kiểm tra ĐỘC LẬP cho kết luận lớn (giữ/bỏ một phương án, khoá đặc tả, con số dùng để quyết tiền hoặc việc không đảo ngược). Nhận câu kết luận + số chính + đường dẫn dữ liệu GỐC + file đặc tả; KHÔNG nhận lập luận của tác giả. Tự viết code tính lại số, soát 9 kiểu lỗi hay gặp. Đắt (40–100k token/lần) — chỉ dùng cho kết luận lớn thật. Nếu dự án đã có agent kiem-tra riêng (trong .claude/agents) thì dùng agent riêng đó, không dùng bản này.
 model: opus
 tools: ["Read", "Bash", "Write"]
 ---

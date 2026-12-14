@@ -1,6 +1,6 @@
 {
   "name": "toi-uu-token",
-  "version": "0.4.9",
+  "version": "0.4.10",
   "description": "Giúp lượt dùng Claude (gói Pro trở lên) kéo dài hơn. Móc chạy ngoài model (0 token, tắt riêng từng cái): chặn đọc file lớn, nhắc bàn giao khi Claude làm 40 bước hoặc chat quá dài, cảnh báo quay lại sau khi nghỉ lâu, báo khung 5 giờ, lưu trước khi nén, tự nạp HANDOFF.md sau /clear (chỉ cần gõ \"tiếp\"), nhắc gom lệnh, chặn vòng chờ không dừng, nhắc \"Tôi hiểu\", soát kế hoạch, nhắc hạ mức suy nghĩ khi việc nhẹ, nhắc giao việc đã rõ bước cho thợ model rẻ. Thanh trạng thái có % khung 5 giờ / tuần. Lệnh: /toi-uu-token:bat-dau (1 câu hỏi + đo tuần qua → báo máy tự lo gì cho bạn), /toi-uu-token:handoff, /toi-uu-token:token-report. Kỹ năng: toi-uu-token, tu-duy-claude, dung-doi-ai + 2 trợ lý tho, kiem-tra. Đặt TOI_UU_TOKEN_LANG=en để hiện tiếng Anh.",
   "author": {
     "name": "toi-uu-token"
