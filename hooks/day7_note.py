@@ -16,6 +16,7 @@ from _transcript import noi, vi  # noqa: E402
 DAYS = 7
 QR = 'https://raw.githubusercontent.com/Toi-uu-token/toi-uu-token/main/assets/vietqr.jpg'
 REPO = 'https://github.com/Toi-uu-token/toi-uu-token'
+REPO2 = 'https://github.com/Toi-uu-token/toi-uu-token-muc2'
 
 
 def home():
@@ -28,16 +29,17 @@ def note(donate=True):
         '• Xem chính máy bạn tiết kiệm bao nhiêu, gõ:  /toi-uu-token:token-report',
         '• Mức 2 (miễn phí, cài thêm) — cho ai hay phải "trông" Claude từng bước:',
         '  ① Sổ nhắc việc: dặn 1 lần, tới hạn Claude tự nhắc — khỏi tự nhớ, khỏi dặn lại.',
-        '  ② Hỏi 1 lần kèm mặc định: việc lớn Claude gom câu hỏi 1 lượt rồi chạy tới đích, không dừng hỏi lặt vặt.',
+        '  ② Chỉ hỏi câu không quay lại được (xoá, tiền, gửi ra ngoài); câu khác Claude tự chọn, tối báo bạn.',
         '  ③ Điều khiển từ điện thoại: giao việc, nhận file khi không ngồi máy.',
         '  ④ Tổng kết 1 tin/ngày: xong gì · dở gì · cần bạn quyết gì — trả lời "1A 2B" là xong.',
-        '  → Bớt số lần phải chạm Claude chỉ để nó chạy tiếp. Xem/cài: ' + REPO,
+        '  ⑤ Dặn "từ nay …" 1 lần → mọi dự án cùng theo.',
+        '  → Bớt số lần phải chạm Claude chỉ để nó chạy tiếp. Xem/cài: ' + REPO2,
     ]
     lines_en = [
         '💛 toi-uu-token — 7 days in. Thank you!',
         '• See what your own machine saved:  /toi-uu-token:token-report',
-        '• Level 2 (free add-on), for people who babysit Claude step by step: date reminders · one batched question',
-        '  round with defaults · drive it from your phone · one daily summary. Fewer "just continue" touches. ' + REPO,
+        '• Level 2 (free add-on), for people who babysit Claude step by step: date reminders · asks only about',
+        '  irreversible steps · drive it from your phone · one daily summary · say a rule once, every project follows. ' + REPO2,
     ]
     if donate:
         lines_vi.append('• Nếu thấy tiết kiệm token có ích, giải quyết được phần nào vấn đề của bạn, bạn có thể ủng hộ '
