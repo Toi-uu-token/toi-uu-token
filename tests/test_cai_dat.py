@@ -44,6 +44,18 @@ class HopCat(unittest.TestCase):
         self.assertIsNone(self.settings())
         self.assertFalse(os.path.exists(self.log))
 
+    def test_python_gia_cua_mac_dung_0_ghi(self):  # Mac chưa có Command Line Tools: python3 có tên nhưng không chạy
+        fake = os.path.join(self.home, 'fakebin')
+        os.makedirs(fake)
+        with open(os.path.join(fake, 'python3'), 'w') as f:
+            f.write('#!/bin/sh\nexit 1\n')
+        os.chmod(os.path.join(fake, 'python3'), 0o755)
+        r = self.run_sh(CAI, PATH=fake + ':/usr/bin:/bin')
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('Command Line Tools', r.stdout)
+        self.assertFalse(os.path.exists(os.path.join(self.home, '.toi-uu-token')))
+        self.assertFalse(os.path.exists(self.log))
+
     def test_cai_de_ban_cu_roi_go(self):
         os.makedirs(os.path.join(self.home, '.' + OLD))
         os.makedirs(os.path.join(self.cfg, 'plugins', 'cache', OLD))

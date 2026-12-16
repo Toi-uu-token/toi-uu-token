@@ -30,7 +30,8 @@ if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ]; then
   say "   Cài trên máy tính: mở app Claude → tab Code → chọn Local, rồi dán lại tin nhắn cài."
   exit 2
 fi
-command -v python3 >/dev/null || { say "❌ Máy chưa có python3. macOS: chạy  xcode-select --install  rồi cài lại."; exit 1; }
+# macOS chưa có Command Line Tools: /usr/bin/python3 là bản giả (chỉ bật hộp hỏi cài) → command -v vẫn qua; phải chạy thử.
+python3 -c 'import sys' >/dev/null 2>&1 || { say "❌ Máy chưa có python3 chạy được. Mac: nếu hiện hộp hỏi cài Command Line Tools → bấm Cài (Install), chờ xong rồi cài lại (hoặc chạy  xcode-select --install )."; exit 1; }
 CLAUDE_BIN="$(command -v claude || true)"
 # App Claude máy tính (tab Code) không đặt lệnh claude vào PATH → dùng chính bản Claude Code đang chạy câu cài này.
 if [ -z "$CLAUDE_BIN" ] && [ -x "${CLAUDE_CODE_EXECPATH:-}" ]; then CLAUDE_BIN="$CLAUDE_CODE_EXECPATH"; fi

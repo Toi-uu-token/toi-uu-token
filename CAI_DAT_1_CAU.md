@@ -2,8 +2,13 @@
 
 > Cho người dùng Claude **gói trả phí, từ Pro trở lên** (~600k₫/tháng). Không dùng cho tài khoản miễn phí.
 
-**Có máy tính (Mac / Windows):** tải file `toi-uu-token-CAI-DAT.txt` về máy → mở app Claude, tab **Code** → chép **Câu A**
-dưới đây, dán, gửi. Claude sẽ xin phép vài lần (nút **Allow / Cho phép**) — cứ bấm cho phép.
+**Có máy tính (Mac / Windows):**
+1. Tải file [`toi-uu-token-CAI-DAT.txt`](https://github.com/Toi-uu-token/toi-uu-token/raw/main/dist/toi-uu-token-CAI-DAT.txt)
+   về máy. Bấm link mà thấy trang toàn chữ → chuột phải vào trang → **Lưu thành (Save As)** vào thư mục Tải về.
+2. Chưa có app Claude máy tính → tải ở claude.com/download, đăng nhập. Mở app → bấm tab **Code** → chọn **Local** và một
+   thư mục bất kỳ (vd Tài liệu / Documents).
+3. Chép **Câu A** dưới đây, dán vào ô chat, gửi. Claude sẽ xin phép vài lần (nút **Allow / Cho phép**) — cứ bấm cho phép.
+   Mac hiện hộp hỏi cài **Command Line Tools** → bấm **Cài (Install)**, chờ xong rồi gửi lại Câu A.
 **Chỉ có điện thoại:** xem mục *Không có máy tính* ở dưới.
 
 ## Câu A — máy tính của bạn

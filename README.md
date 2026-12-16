@@ -57,24 +57,26 @@ ngay trong Windows) trước. Làm 1 lần, mất khoảng 10 phút.
 **Sau đó:** luôn mở Ubuntu, cài và chạy Claude Code trong cửa sổ đó, rồi làm tiếp mục cài plugin ngay dưới đây
 giống hệt người dùng Mac.
 
-### Cài vào Claude Code (khoảng 1 phút)
-Máy Windows: cài WSL trước, xem [mục trên](#cài-wsl-cho-máy-windows).
+### Cài vào Claude Code
+**Cách dễ nhất (người mới): làm theo `CAI_DAT_1_CAU.md`** — chép 1 câu, Claude tự soi an toàn rồi tự cài, tự gắn thanh
+trạng thái. Máy Windows: cài WSL trước, xem [mục trên](#cài-wsl-cho-máy-windows).
+
+**Cách khác — chỉ cho người đã quen Claude Code** (khoảng 1 phút): gõ từng dòng dưới đây vào ô chat của tab **Code**
+(hoặc Terminal đang chạy `claude`), gửi riêng từng dòng:
 ```
 /plugin marketplace add Toi-uu-token/toi-uu-token
 /plugin install toi-uu-token@toi-uu-token
 ```
-Thoát Claude Code rồi mở lại là xong.
+Rồi mở lại Claude: dùng app → đóng hẳn app Claude rồi mở lại · dùng Terminal → gõ `/exit` rồi gõ `claude`.
 
 **Không có mạng, hoặc muốn gửi cho bạn qua Messenger?**
 1. Gửi 2 file `dist/toi-uu-token-CAI-DAT.txt` và `CAI_DAT_1_CAU.md`.
 2. Người nhận chép "Câu A" dán vào Claude Code — Claude soi an toàn, chờ "ok" rồi cài.
 
-Bộ cài này còn tự gắn **thanh trạng thái**. Nếu cài tay, thêm dòng sau vào `~/.claude/settings.json`:
-```json
-"statusLine": {"type": "command", "command": "python3 /đường/dẫn/toi-uu-token/statusline/statusline.py"}
-```
-Thanh trạng thái hiện: `bước 12/40 · chat ~85 nghìn chữ · 5 giờ 42% · tuần 18% · model · effort`.
-Nên thêm `"cleanupPeriodDays": 365` để Claude Code không xoá lịch sử sau 30 ngày.
+**Thanh trạng thái** hiện: `bước 12/40 · chat ~85 nghìn chữ · 5 giờ 42% · tuần 18% · model · effort`.
+Cài bằng `CAI_DAT_1_CAU.md` thì máy tự gắn thanh này và tự giữ lịch sử 365 ngày — **bỏ qua đoạn dưới**.
+Chỉ khi cài bằng `/plugin`: chép câu sau gửi Claude —
+`Gắn thanh trạng thái của gói toi-uu-token (file statusline/statusline.py trong thư mục gói, tự tìm đường dẫn) vào ~/.claude/settings.json, và thêm "cleanupPeriodDays": 365 để Claude Code không xoá lịch sử sau 30 ngày.`
 
 ### Máy tự làm gì (chạy ngoài model nên tốn 0 token)
 | Móc | Khi nào · làm gì | Tắt riêng |

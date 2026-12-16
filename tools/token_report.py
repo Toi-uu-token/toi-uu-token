@@ -229,6 +229,45 @@ def pct(x):
     return f'{100 * x:.0f}%'
 
 
+def install_time(claude_dir):
+    """Ngày cài = file installed-at do móc day7_note ghi ở lần mở đầu tiên sau khi cài (nội dung = giây epoch)."""
+    p = os.path.join(os.environ.get('TOI_UU_TOKEN_HOME') or os.path.join(claude_dir, 'toi-uu-token'), 'installed-at')
+    try:
+        raw = open(p, encoding='utf-8').read().strip()
+        return datetime.fromtimestamp(int(raw) if raw else os.path.getmtime(p), timezone.utc)
+    except (OSError, ValueError):
+        return None
+
+
+def before_after(rows, inst, now):
+    """1 dòng: 7 ngày TRƯỚC ngày cài so với 7 ngày SAU ngày cài, trên chính máy người dùng (code tính, 0 token)."""
+    if inst is None:
+        return None
+    d = f'{inst.astimezone():%d/%m}'
+    if now < inst + timedelta(days=7):
+        left = max(1, (inst + timedelta(days=7) - now).days + 1)
+        return vi(f'📏 Cài ngày {d}: còn {left} ngày nữa mới đủ 7 ngày sau cài để so với 7 ngày trước cài.',
+                  f'📏 Installed {d}: {left} more day(s) until 7 days after install can be compared with 7 days before.')
+    b = summarize([r for r in rows if inst - timedelta(days=7) <= r['_t'] < inst])
+    a = summarize([r for r in rows if inst <= r['_t'] < inst + timedelta(days=7)])
+    if not b or b['calls'] < 20:
+        return vi(f'📏 Cài ngày {d}: máy chưa có đủ lịch sử 7 ngày TRƯỚC khi cài nên không có mốc "trước" để so — '
+                  'xem các tuần trong bảng thay thế.',
+                  f'📏 Installed {d}: not enough history in the 7 days BEFORE install, so there is no "before" baseline.')
+    if not a or a['calls'] < 20:
+        return vi(f'📏 Cài ngày {d}: 7 ngày sau cài dùng quá ít (<20 lượt gọi) để so.',
+                  f'📏 Installed {d}: too little use in the 7 days after install (<20 calls) to compare.')
+    key = 'W_tool' if b['tools'] and a['tools'] else 'W_call'
+    ch = 100 * (a[key] / b[key] - 1)
+    unit = vi('mỗi bước công cụ', 'per tool call') if key == 'W_tool' else vi('mỗi lượt gọi', 'per call')
+    return vi(f'📏 7 ngày trước cài ({d}) → 7 ngày sau cài: {unit} {b[key] / 1e3:.1f}k → {a[key] / 1e3:.1f}k token '
+              f'({ch:+.0f}%); chat trung vị {b["ctx_med"] / 1e3:.0f}k → {a["ctx_med"] / 1e3:.0f}k. '
+              'Số của chính máy bạn; thay đổi có thể do việc làm khác nhau, không chắc chỉ do gói.',
+              f'📏 7 days before install ({d}) → 7 days after: {unit} {b[key] / 1e3:.1f}k → {a[key] / 1e3:.1f}k tokens '
+              f'({ch:+.0f}%); median chat {b["ctx_med"] / 1e3:.0f}k → {a["ctx_med"] / 1e3:.0f}k. '
+              'Your own numbers; the change may come from different work, not only from the package.')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--weeks', type=int, default=8)
@@ -256,8 +295,11 @@ def main():
                  'No API calls found under ' + os.path.join(a.claude_dir, 'projects')))
         return
     rows.sort(key=lambda r: r['_t'])
+    ba = before_after(rows, install_time(a.claude_dir), datetime.now(timezone.utc))
     if a.plain:
         print_plain(plain_week(rows, datetime.now(timezone.utc)))
+        if ba:
+            print(ba)
         return
     start = rows[0]['_t'].astimezone()
     print(vi(f'Sổ {ledger_path}: {len(rows):,} lượt gọi từ {start:%d/%m/%Y} (+{added:,} mới lần này).'.replace(',', '.'),
@@ -289,6 +331,8 @@ def main():
                  f"({d_call:+.0f}%), {f['W_tool'] / 1e3:.1f}k → {l['W_tool'] / 1e3:.1f}k mỗi bước công cụ ({d_tool:+.0f}%).",
                  f"\nOldest week → last 7 days: {f['W_call'] / 1e3:.1f}k → {l['W_call'] / 1e3:.1f}k per call "
                  f"({d_call:+.0f}%), {f['W_tool'] / 1e3:.1f}k → {l['W_tool'] / 1e3:.1f}k per tool call ({d_tool:+.0f}%)."))
+    if ba:
+        print('\n' + ba)
     if len(weeks) >= 2:
         hint = donate_hint(weeks[0], weeks[-1], a.claude_dir, now)
         if hint:
