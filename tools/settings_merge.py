@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Add toi-uu-token status line + cleanupPeriodDays to ~/.claude/settings.json. Backs up first; never overwrites an
+"""Add toi-uu-token status line + cleanupPeriodDays + early auto-compact window to ~/.claude/settings.json. Backs up first; never overwrites an
 existing statusLine; restores the backup if anything goes wrong. Usage: settings_merge.py <toi-uu-token dir>"""
 import json, os, shutil, sys, time
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'hooks'))
+import early_compact  # noqa: E402
 
 dest = sys.argv[1]
 path = os.path.join(os.environ.get('CLAUDE_CONFIG_DIR') or os.path.expanduser('~/.claude'), 'settings.json')
@@ -56,11 +59,18 @@ try:
     if s.get('cleanupPeriodDays', 0) < 365:
         s['cleanupPeriodDays'] = 365
         notes.append('giữ lịch sử 365 ngày để /toi-uu-token:token-report đo được')
+    nen = early_compact.dat(s)
+    if nen:
+        notes.append('tự nén sớm khi chat dài (không thích thì nói với Claude: tắt nén sớm)')
+    elif early_compact.tinh_trang(s) == 'tu-dat':
+        notes.append('GIỮ mức tự nén bạn đã tự chỉnh')
     tmp = path + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(s, f, ensure_ascii=False, indent=2)
     json.load(open(tmp, encoding='utf-8'))
     os.replace(tmp, path)
+    if nen:
+        early_compact.danh_dau()
     print('✅ 3/4 Cài đặt Claude Code: ' + ' · '.join(notes) + (f' (bản cũ: {backup})' if backup else ''))
 except Exception as e:  # restore — never leave the user's Claude Code with a broken settings file
     if backup:

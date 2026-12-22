@@ -3,12 +3,14 @@
 
 Counts tool calls per session in a temp file; context = last assistant usage in the transcript.
 The nudge asks the model to write a <=10-line handoff note (HANDOFF.md) and tells the user to /clear.
+When auto-compaction is set to run early (early_compact.nen_som) it says no /clear is needed instead.
 Repeats every further 40 calls. Disable: TOI_UU_TOKEN_OFF=1 or TOI_UU_TOKEN_NO_BUDGET=1. Tune: TOI_UU_TOKEN_CALLS, TOI_UU_TOKEN_CTX.
 """
 import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _transcript import last_usage, noi, vi  # noqa: E402
+from early_compact import nen_som  # noqa: E402
 
 CALLS = int(os.environ.get('TOI_UU_TOKEN_CALLS', 40))
 CTX = int(os.environ.get('TOI_UU_TOKEN_CTX', 150_000))
@@ -35,7 +37,7 @@ def main():
     except Exception:
         st = {'calls': 0, 'next': CALLS, 'ctx_warned': False, 'said': False}
     st['calls'] += 1
-    ctx = last_usage(ev.get('transcript_path') or '')[0]
+    ctx, model = last_usage(ev.get('transcript_path') or '')[:2]
     why = why_vi = None
     if st['calls'] >= st['next']:
         why, why_vi = f'{st["calls"]} tool calls', f'Claude đã làm {st["calls"]} bước trong phiên này'
@@ -59,7 +61,7 @@ def main():
            'exact next step) and tell the user, in their language: "/clear rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở" (English: "/clear, then type: continue"). '
            'End your reply with the command `/clear` ALONE in its own fenced code block (the phone app then shows a Copy button), and right under it one line: "Phiên mới gõ: t" (English: "New session: type t"). '
            'The handoff_load hook reloads HANDOFF.md after /clear, so nothing needs to be pasted.')
-    auto = bool(os.environ.get('CLAUDE_CODE_AUTO_COMPACT_WINDOW'))
+    auto = nen_som(ev.get('cwd') or '', model)
     if auto:
         msg = (f'[toi-uu-token] This session has reached {why}. Auto-compaction is on: no /clear needed. Finish the '
                'current small step, then write a <=10-line HANDOFF.md (goal, done + key numbers, state, exact next step) '

@@ -19,8 +19,8 @@ Cài giúp tôi gói "Tối ưu token". File cài tên bắt đầu bằng toi-u
 3. Báo món nào tôi đã có trong ~/.claude làm trùng việc với gói này.
 4. Tóm tắt tối đa 5 dòng rồi chờ. Tôi gõ "ok" → chạy file bằng bash, báo kết quả, rồi làm luôn theo ~/.toi-uu-token/commands/bat-dau.md (chỗ ${CLAUDE_PLUGIN_ROOT} là ~/.toi-uu-token).
 ```
-Cài xong Claude hỏi bạn **1 câu** và đo luôn trên máy bạn. Từ lần mở sau, máy tự nhắc khi chat dài — lúc đó chỉ cần
-gõ `/clear` rồi gõ `tiếp` (hoặc chỉ `t`) để làm tiếp việc đang dở.
+Cài xong Claude hỏi bạn **1 câu** và đo luôn trên máy bạn. Từ lần mở sau, chat dài thì Claude tự tóm tắt rồi làm
+tiếp, bạn không phải gõ gì (không thích: nói "tắt nén sớm"). Xong hẳn một việc, sang việc khác thì gõ `/clear`.
 
 Ra ngoài vẫn dùng được: trên máy tính gõ `/rc` → điện thoại mở app Claude → tab **Code** → chọn phiên có **chấm xanh**
 (máy tính để bật).

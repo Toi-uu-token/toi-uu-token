@@ -1,6 +1,6 @@
 ---
 name: toi-uu-token
-description: Cut the token cost of Claude sessions without losing output quality, and stop hitting the usage limit. Use when a session is getting long (≈40 tool calls or ≥150k context), before reading a big file/log/CSV/JSON or an image, when editing a large file, when planning many tool calls, when returning to a chat after a break of an hour or more, when the user says "out of tokens", "hit the usage limit", "5-hour limit", "weekly limit", "hết token", "hết lượt", "hết limit", "tốn token", "too expensive", "slow", "save tokens", or asks how to measure token usage. Works in Claude Code, the Claude apps (claude.ai / Desktop / phone) and the Claude API.
+description: Cut the token cost of Claude sessions without losing output quality, and stop hitting the usage limit. Use when a session is getting long (≈40 tool calls or ≥150k context), before reading a big file/log/CSV/JSON or an image, when editing a large file, when planning many tool calls, when returning to a chat after a break of an hour or more, when the user says "out of tokens", "hit the usage limit", "5-hour limit", "weekly limit", "hết token", "hết lượt", "hết limit", "tốn token", "too expensive", "slow", "save tokens", "tắt nén sớm", "bật nén sớm", or asks how to measure token usage. Works in Claude Code, the Claude apps (claude.ai / Desktop / phone) and the Claude API.
 ---
 
 # toi-uu-token — 12 rules to stop the big token wastes in Claude
@@ -104,7 +104,8 @@ Hooks run outside the model: 0 tokens. Every hook can be switched off alone, or 
 | Hook | Rule | What it does | Switch off |
 |---|---|---|---|
 | big_read_guard | 3 | blocks reading a >15KB file whole; says how to read a slice | `TOI_UU_TOKEN_NO_BIGREAD=1` |
-| session_budget | 1 | nudge to hand off at 40 calls / 150k context | `TOI_UU_TOKEN_NO_BUDGET=1` |
+| early_compact | 1 | `autoCompactWindow: 170000` → long chats auto-compact at ~140k; never overrides the user's own setting | `TOI_UU_TOKEN_NO_EARLYCOMPACT=1` |
+| session_budget | 1 | nudge to hand off at 40 calls / 150k context (no /clear needed while early compaction is on) | `TOI_UU_TOKEN_NO_BUDGET=1` |
 | cold_session | 7 | warns when you resume a session idle >1h | `TOI_UU_TOKEN_NO_COLD=1` |
 | window_budget | 11 | session start: how much of the account's 5h window is used | `TOI_UU_TOKEN_NO_WINDOW=1` |
 | pre_compact_save | 1 | before auto-compact saves your last requests, edited files and last answer; reloads them after | `TOI_UU_TOKEN_NO_PRECOMPACT=1` |
@@ -112,6 +113,9 @@ Hooks run outside the model: 0 tokens. Every hook can be switched off alone, or 
 | loop_guard | — | blocks wait-loops that never end (`while pgrep -f …` matching itself) | `TOI_UU_TOKEN_NO_LOOPGUARD=1` |
 | restate_nudge | tu-duy | long new request → reply opens with "🧭 My understanding" | `TOI_UU_TOKEN_NO_RESTATE=1` |
 | plan_check | tu-duy | plan without ⚡ / ✂️ / ⚖️ lines → reminder (warn-only; `TOI_UU_TOKEN_PLAN_STRICT=1` blocks) | `TOI_UU_TOKEN_NO_PLANCHECK=1` |
+User says "tắt nén sớm" / "turn off early compaction" → run `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/early_compact.py" tat`; "bật nén sớm" → same
+file with `bat --lai` (path not found → `~/.toi-uu-token/hooks/early_compact.py`). Tell them the printed sentence; it applies from the next start.
+
 Plus: status line (calls · context · 5h % · week % · model · effort), `/handoff`, `/token-report`, skills
 `tu-duy-claude` (think first, do it once). Separate download: `kiem-an-toan-skill.zip` (scan a skill/plugin before installing).
 Use sub-agents for wide searches so only the conclusion returns to the main context.

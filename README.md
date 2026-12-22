@@ -82,7 +82,8 @@ Chỉ khi cài bằng `/plugin`: chép câu sau gửi Claude —
 | Móc | Khi nào · làm gì | Tắt riêng |
 |---|---|---|
 | Chặn đọc file lớn | Claude định đọc nguyên file to (>15KB) hoặc đọc lại file chưa đổi → chặn, bảo đọc từng đoạn | `TOI_UU_TOKEN_NO_BIGREAD=1` |
-| Nhắc bàn giao | Claude làm tới 40 bước hoặc chat quá dài (150k) → Claude tự ghi bàn giao, bạn gõ `/clear` rồi `tiếp` (hoặc chỉ `t`) | `TOI_UU_TOKEN_NO_BUDGET=1` |
+| Tự nén sớm | Chat dài tới khoảng 140 nghìn token → Claude tự tóm tắt rồi làm tiếp, bạn không phải gõ gì ([nói rõ hơn](#tự-nén-sớm)) | `TOI_UU_TOKEN_NO_EARLYCOMPACT=1` |
+| Nhắc bàn giao | Claude làm tới 40 bước hoặc chat quá dài (150k) → Claude tự ghi bàn giao. Tự nén sớm đang bật thì bạn không phải làm gì; đang tắt thì bạn gõ `/clear` rồi `tiếp` (hoặc chỉ `t`) | `TOI_UU_TOKEN_NO_BUDGET=1` |
 | Cảnh báo phiên nguội | Quay lại chat dài sau >1 giờ → báo tin kế tiếp sẽ đắt, nên bàn giao | `TOI_UU_TOKEN_NO_COLD=1` |
 | Khung 5 giờ | Mỗi lần mở: khung 5 giờ còn bao lâu, đã dùng bao nhiêu so với khung thường ngày của bạn | `TOI_UU_TOKEN_NO_WINDOW=1` |
 | Gõ "tiếp" là làm tiếp | Sau `/clear` (hoặc mở lại trong 12 giờ) tự nạp bàn giao → bạn chỉ gõ "tiếp" (hoặc chữ `t`) | `TOI_UU_TOKEN_NO_HANDOFFLOAD=1` |
@@ -93,6 +94,20 @@ Chỉ khi cài bằng `/plugin`: chép câu sau gửi Claude —
 | Soát kế hoạch | Kế hoạch thiếu 3 dòng ⚡ Vật lý · ✂️ Tối giản · ⚖️ 80/20 → Claude tự thêm | `TOI_UU_TOKEN_NO_PLANCHECK=1` |
 | Nhắc hạ mức suy nghĩ | Tin ngắn, việc nhẹ mà mức suy nghĩ đang cao nhất (xhigh/max) → nhắc bạn gõ `/effort medium` (≤1 lần/45 phút) | `TOI_UU_TOKEN_NO_EFFORT=1` |
 | Giao thợ rẻ | Claude sửa tới file thứ 5 trong phiên → nhắc giao phần đã rõ bước cho agent `tho` (model rẻ hơn) | `TOI_UU_TOKEN_NO_DELEGATE=1` |
+
+### Tự nén sớm
+Claude Code vốn tự tóm tắt ("nén") khi chat gần đầy. Với model có cửa sổ 1 triệu token, mặc định phải tới khoảng 370
+nghìn token mới nén (có trường hợp muộn hơn), trong khi mỗi bước Claude đều đọc lại cả chat. Gói đặt `"autoCompactWindow": 170000` trong
+`~/.claude/settings.json` để nén ở khoảng 140 nghìn.
+- **Được:** chat không phình quá mức đó, và bạn không phải nhớ gõ `/clear` giữa việc.
+- **Mất:** mỗi lần nén Claude dừng tới khoảng 1 phút và có thể sót chi tiết nhỏ (gói lưu ý chính trước, nén xong nạp lại).
+  Lần nén cũng tốn token, nên có thể không lợi với việc ngắn. Anthropic khuyên để mức mặc định; gói chọn sớm hơn cho
+  người hay để chat dài. Chúng tôi không hứa con số tiết kiệm nào.
+- **Bạn đã tự chỉnh hoặc tự tắt tự nén** → gói giữ nguyên. Cài bằng `/plugin` thì nén sớm chỉ bật khi bạn chạy
+  `/toi-uu-token:bat-dau`.
+- **Tắt / bật lại:** nói với Claude "tắt nén sớm" hoặc "bật nén sớm". Có hiệu lực từ lần mở Claude sau.
+- **Vì sao không dùng `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`:** [tài liệu Claude Code](https://code.claude.com/docs/en/env-vars) ghi với
+  model cửa sổ 1 triệu, biến này làm cửa sổ mặc định thành 1 triệu, nên đặt 50% (khoảng 500 nghìn) lại nén muộn hơn.
 
 ### Lệnh, skill, agent
 - `/toi-uu-token:bat-dau`: làm quen sau khi cài — 1 câu hỏi bạn gặp tình huống nào, đo tuần qua trên máy bạn,
@@ -148,9 +163,9 @@ Tắt bằng `TOI_UU_TOKEN_NO_DONATE=1`.
 - Mã nguồn mở, giấy phép MIT. Câu A bắt chính Claude của bạn đọc file cài trước (có gọi mạng / xoá file / đụng mật khẩu không) rồi mới cài.
 
 ## Kiểm · Gỡ
-- Kiểm: `python3 tests/test_hooks.py`
+- Kiểm: `python3 tests/test_hooks.py` · `python3 tests/test_nen_som.py`
 - Gỡ:
-  - Nếu cài bằng plugin: `/plugin uninstall toi-uu-token`.
+  - Nếu cài bằng plugin: `/plugin uninstall toi-uu-token`, rồi xoá dòng `"autoCompactWindow": 170000` trong `~/.claude/settings.json` (nếu có).
   - Nếu cài bằng file .txt: `bash ~/.toi-uu-token/tools/uninstall.sh`.
   - Xoá dòng `statusLine` nếu bạn đã tự thêm.
   - Sổ token nằm ở `~/.claude/token-ledger.csv`, xoá tuỳ ý.

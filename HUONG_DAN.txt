@@ -23,11 +23,13 @@ Dành cho người dùng Claude gói trả phí (Pro trở lên). Không làm ch
   bước = số việc Claude đã làm trong phiên · chat = độ dài chat (càng dài, MỖI tin càng tốn)
   5 giờ / tuần = hạn mức đã dùng bao nhiêu %.
 • Mỗi lần mở, máy báo khung 5 giờ: còn bao lâu, đã dùng bao nhiêu so với khung thường ngày của bạn.
-• Claude làm tới 40 bước hoặc chat quá dài → máy nhắc 1 lần (sau đó thanh dưới cùng hiện ⚠ bàn giao),
-  Claude tự ghi bàn giao. Bạn chỉ gõ:
+• Chat dài tới khoảng 140 nghìn token → Claude tự tóm tắt ("nén") rồi làm tiếp. Có thể dừng tới khoảng 1 phút,
+  bạn không phải gõ gì. Không thích: nói với Claude "tắt nén sớm" (bật lại: "bật nén sớm"), có hiệu lực từ lần mở sau.
+• Xong hẳn một việc, sang việc khác → gõ:
      /clear
-     rồi gõ: tiếp   (hoặc chỉ gõ t) để làm tiếp việc đang dở
   Đây là thói quen tiết kiệm NHẤT.
+• Claude làm tới 40 bước hoặc chat quá dài → máy nhắc 1 lần, Claude tự ghi bàn giao. Máy báo "sẽ tự nén" thì bạn không
+  phải làm gì. Nếu bạn đã tắt nén sớm, máy sẽ bảo gõ /clear rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở.
 • Claude bị chặn đọc cả file lớn (>15KB): bình thường — Claude sẽ tự đọc từng đoạn. Bạn không phải làm gì.
 • Quay lại chat dài sau >1 tiếng → máy cảnh báo "phiên nguội". Gõ "bàn giao" → /clear → "tiếp" thay vì gõ tiếp.
 
@@ -65,7 +67,7 @@ Khi bắt đầu dự án mới, gõ:  /toi-uu-token:dung-doi-ai   (hoặc nói 
 ⑥ TẮT / GỠ
 • Tắt tạm cả gói:  thêm  export TOI_UU_TOKEN_OFF=1  vào ~/.zshrc rồi mở lại Terminal.
 • Tắt từng phần: TOI_UU_TOKEN_NO_BIGREAD · _NO_BUDGET · _NO_COLD · _NO_WINDOW · _NO_PRECOMPACT · _NO_BATCH ·
-  _NO_LOOPGUARD · _NO_RESTATE · _NO_PLANCHECK · _NO_EFFORT · _NO_DELEGATE · _NO_DONATE (=1). Danh sách đủ: README.md.
+  _NO_EARLYCOMPACT · _NO_LOOPGUARD · _NO_RESTATE · _NO_PLANCHECK · _NO_EFFORT · _NO_DELEGATE · _NO_DONATE (=1). Danh sách đủ: README.md.
 • Gỡ hẳn:  bash ~/.toi-uu-token/tools/uninstall.sh
 • settings.json cũ của bạn được sao lưu cạnh file gốc (đuôi .bak-toi-uu-token-...).
 

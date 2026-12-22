@@ -23,7 +23,10 @@ cho app hiện nút Copy; không để lệnh lẫn trong câu chữ.
 
 3. **Báo "Máy đã tự làm cho bạn"** — KHÔNG giao thói quen để nhớ. Đọc khoá `env` của `~/.claude/settings.json`: món
    nào có `TOI_UU_TOKEN_NO_…: "1"` thì món đó đang tắt vì đồ sẵn có của họ làm thay → ghi "(đồ sẵn có của bạn đang lo)".
-   Theo tình huống họ chọn, liệt kê các món dưới đây (chọn nhiều → gộp, bỏ trùng, tối đa 5 dòng), mỗi món 1 dòng đời
+   Chạy `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/early_compact.py" bat` (bật tự nén sớm; tự bỏ qua nếu họ đã tự chỉnh). Nhớ chữ sau
+   `NEN_SOM=` cho bước 5, không in chữ đó ra. Ra `bat` → món đầu tiên trong danh sách là: "Chat dài: Claude tự tóm tắt
+   rồi làm tiếp, bạn không cần gõ /clear. Không thích thì nói: tắt nén sớm". Ra chữ khác → chép câu script in ra.
+   Theo tình huống họ chọn, liệt kê các món dưới đây (chọn nhiều → gộp, bỏ trùng, tối đa 5 dòng, tính cả món tự nén), mỗi món 1 dòng đời
    thường, gắn số ①②③ của họ nếu khớp:
    - 1 Hết lượt 5 giờ → Nhắc bàn giao khi Claude làm 40 bước (②) [BUDGET] · Chặn Claude đọc nguyên file to (①) [BIGREAD] ·
      Mở máy là báo khung 5 giờ còn bao lâu [WINDOW] · Nhắc Claude gom lệnh lẻ [BATCH]
@@ -45,8 +48,14 @@ cho app hiện nút Copy; không để lệnh lẫn trong câu chữ.
    của `~/.claude/settings.json` (vd. `"TOI_UU_TOKEN_NO_BIGREAD": "1"`; danh sách công tắc trong README). Không trùng
    gì thì bỏ qua bước này, không nhắc.
 
-5. **Kết thúc** bằng đúng khuôn dưới (giữ nguyên chữ). Mỗi thứ người dùng phải GÕ nằm trong KHỐI CODE riêng (```) để
+5. **Kết thúc** bằng đúng khuôn dưới (giữ nguyên chữ). Câu đầu có 2 bản, chọn theo `NEN_SOM` ở bước 3. Mỗi thứ người dùng phải GÕ nằm trong KHỐI CODE riêng (```) để
    app hiện nút Copy — dán là xong; không để lệnh nằm trong câu chữ:
+   - Bản `bat`:
+   Bạn chỉ cần nhớ 1 việc: xong hẳn một việc, sang việc khác → bấm Copy, dán, gửi:
+   ```
+   /clear
+   ```
+   - Bản còn lại (`tat`, `tu-dat`, `loi`):
    Bạn chỉ cần nhớ 1 việc: khi Claude nhắc bàn giao → bấm Copy, dán, gửi:
    ```
    /clear
@@ -55,6 +64,7 @@ cho app hiện nút Copy; không để lệnh lẫn trong câu chữ.
    ```
    tiếp
    ```
+   Phần sau giống nhau cho cả 2 bản:
    7 ngày nữa, bấm Copy dòng này để máy so số trước/sau cho bạn:
    ```
    /toi-uu-token:token-report

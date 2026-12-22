@@ -9,8 +9,9 @@ PY = sys.executable
 
 def run(script, ev, env=None):
     e = dict(os.environ)
-    for k in [k for k in e if k.startswith('TOI_UU_TOKEN_') or k == 'CLAUDE_CODE_AUTO_COMPACT_WINDOW']:
+    for k in [k for k in e if k.startswith('TOI_UU_TOKEN_') or k in ('CLAUDE_CODE_AUTO_COMPACT_WINDOW', 'CLAUDE_AUTOCOMPACT_PCT_OVERRIDE')]:
         e.pop(k)
+    e['CLAUDE_CONFIG_DIR'] = os.path.join(tempfile.gettempdir(), 'toi-uu-token-khong-co')  # nor their settings.json
     e.update(env or {})
     r = subprocess.run([PY, script], input=json.dumps(ev), capture_output=True, text=True, env=e, timeout=30)
     return r.returncode, r.stdout, r.stderr

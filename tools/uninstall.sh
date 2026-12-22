@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Gỡ toi-uu-token: plugin + marketplace + thanh trạng thái + thư mục ~/.toi-uu-token + bộ đệm ~/.claude/toi-uu-token
-# + 2 thư mục tạm; trả cleanupPeriodDays về như trước khi cài (nếu còn bản sao lưu). GIỮ sổ đo token-ledger.csv.
+# + 2 thư mục tạm; bỏ mức tự nén sớm gói đã đặt (bạn tự chỉnh thì giữ); trả cleanupPeriodDays về như trước khi cài (nếu còn bản sao lưu). GIỮ sổ đo token-ledger.csv.
 DEST="${TOI_UU_TOKEN_HOME:-$HOME/.toi-uu-token}"
 CLAUDE_BIN="$(command -v claude || true)"
 # App Claude máy tính (tab Code) không đặt lệnh claude vào PATH → dùng bản Claude Code đang chạy lệnh gỡ này.
@@ -40,6 +40,14 @@ if os.path.exists(p):
             else:
                 s.pop('cleanupPeriodDays')
             changed = True
+    # tự nén sớm: chỉ bỏ khi có dấu của gói VÀ giá trị còn đúng như gói đặt
+    try:
+        dau = json.load(open(os.path.join(os.path.dirname(p), 'toi-uu-token', 'nen-som.json'), encoding='utf-8'))
+        if s.get('autoCompactWindow') == dau['autoCompactWindow']:
+            s.pop('autoCompactWindow')
+            changed = True
+    except Exception:
+        pass
     if changed:
         json.dump(s, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 PY

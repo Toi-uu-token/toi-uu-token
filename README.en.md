@@ -16,9 +16,10 @@ Restart Claude Code.
 
 - **Hooks**, each with its own `TOI_UU_TOKEN_NO_…=1` switch, or `TOI_UU_TOKEN_OFF=1` for all:
   - big-read guard
-  - handoff nudge at 40 calls / 150k context
+  - handoff nudge at 40 calls / 150k context (no `/clear` needed while early auto-compaction is on)
   - cold-session warning
   - 5-hour window report at session start
+  - early auto-compaction: sets `"autoCompactWindow": 170000` in `~/.claude/settings.json`, so a long chat compacts at about 140k tokens instead of about 370k on 1M-window models. Skipped if you already set or disabled auto-compaction. A compaction can take up to about a minute, costs tokens and may drop small details; Anthropic recommends the default. Switch: `TOI_UU_TOKEN_NO_EARLYCOMPACT=1`. With `/plugin` installs it turns on when you run `/toi-uu-token:bat-dau`; after `/plugin uninstall`, delete that key
   - save-before-compact
   - batch nudge
   - endless wait-loop guard

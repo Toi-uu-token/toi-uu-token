@@ -80,10 +80,12 @@ class HopCat(unittest.TestCase):
         self.assertIn(f'plugin uninstall {OLD}@{OLD}', open(self.log).read())
         s = self.settings()
         self.assertIn('.toi-uu-token', s['statusLine']['command'])
+        self.assertEqual(s['autoCompactWindow'], 170000)    # tự nén sớm: cài thì có, gỡ thì mất
+        self.assertIn('tự nén sớm', r.stdout)
         self.assertEqual(s['model'], 'giu')
         self.assertEqual(s['enabledPlugins'], {'khac@khac': True})          # N2: bỏ bản cũ, giữ plugin khác
         self.assertEqual(s['hooks'], {'PreToolUse': [{'matcher': 'Bash', 'hooks': [{'type': 'command', 'command': 'echo cua-toi'}]}]})  # N1
-        os.makedirs(os.path.join(self.cfg, 'toi-uu-token'))
+        os.makedirs(os.path.join(self.cfg, 'toi-uu-token'), exist_ok=True)
         open(os.path.join(self.cfg, 'toi-uu-token', 'window-cache.json'), 'w').write('{}')
         open(os.path.join(self.cfg, 'token-ledger.csv'), 'w').write('a,b\n')
         os.makedirs(os.path.join(self.tmp, 'toi-uu-token-budget'))
@@ -94,11 +96,21 @@ class HopCat(unittest.TestCase):
         s = self.settings()
         self.assertNotIn('statusLine', s)
         self.assertEqual(s['model'], 'giu')
+        self.assertNotIn('autoCompactWindow', s)
         self.assertNotIn('cleanupPeriodDays', s)            # Y3: trả về như trước khi cài (bản .bak không có khoá này)
         self.assertFalse(os.path.exists(os.path.join(self.cfg, 'toi-uu-token')))
         self.assertFalse(os.path.exists(os.path.join(self.tmp, 'toi-uu-token-budget')))
         self.assertTrue(os.path.exists(os.path.join(self.cfg, 'token-ledger.csv')))   # sổ đo giữ lại, có báo chỗ
         self.assertIn('token-ledger.csv', r.stdout)
+
+    def test_nguoi_dung_da_tu_dat_muc_nen(self):
+        json.dump({'autoCompactWindow': 300000}, open(os.path.join(self.cfg, 'settings.json'), 'w'))
+        r = self.run_sh(CAI)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('GIỮ mức tự nén', r.stdout)
+        self.assertEqual(self.settings()['autoCompactWindow'], 300000)
+        self.run_sh(os.path.join(self.home, '.toi-uu-token', 'tools', 'uninstall.sh'))
+        self.assertEqual(self.settings()['autoCompactWindow'], 300000)
 
     def test_tin_nhan_chu(self):
         txt = open(TIN, encoding='utf-8').read()
