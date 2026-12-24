@@ -6,8 +6,8 @@ tài khoản miễn phí. Hai kiểu người:
 2. **Hay hết limit 5 giờ / chạm trần tuần** (Claude Code): chặn những chỗ đốt token lớn nhất, và cho bạn thấy
    cửa sổ 5 giờ đã tiêu bao nhiêu.
 
-> **Bắt đầu ở đây:** mở **`CAI_DAT_1_CAU.md`** — 1 câu hỏi "Bạn làm việc trên máy tính hay điện thoại?" (① máy tính ·
-> ② điện thoại + máy tính ở nhà, làm ở bất cứ đâu · ③ chỉ điện thoại), chép 1 câu cho Claude tự soi an toàn rồi tự cài.
+> **Bắt đầu ở đây:** bấm **[`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)**, chọn đúng máy của bạn rồi chép 1 câu cho Claude tự soi an toàn, tự cài:
+> ① có máy tính → **Câu A** · ② dùng điện thoại, có máy tính ở nhà → cũng **Câu A** (cài trên máy tính) · ③ chỉ có điện thoại → **[Câu D](CAI_DAT_1_CAU.md#không-có-máy-tính)**.
 > Cài xong Claude hỏi bạn 1 câu và đo luôn — không phải thoát app, không phải gõ lệnh.
 
 Chúng tôi không hứa con số % — mỗi máy mỗi khác. Tự đo bằng `/toi-uu-token:token-report` (lý do: `MEASUREMENT.md`).
@@ -17,9 +17,10 @@ English: `README.en.md`.
 
 ## 🚪 Cửa 1 — Tôi mới lên gói trả phí
 
-👉 Mở **`CAI_DAT_1_CAU.md`**, trả lời 1 câu "máy tính hay điện thoại?":
-- Có máy tính → **Claude Code** (Câu A): máy tự nhắc, tự bàn giao, làm được cả từ điện thoại (`/rc`).
-- Chỉ có điện thoại (không có máy tính) → chép **Câu D**, dán vào chat mới, gửi. Không cài, không tải gì.
+👉 Bấm **[`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)**:
+- ① ② Có máy tính → **Câu A**, dán vào Claude Code: máy tự nhắc, tự bàn giao, làm được cả từ điện thoại (`/rc`).
+  Máy **Windows**: cài WSL trước, khoảng 10 phút — xem [Cài WSL cho máy Windows](#cài-wsl-cho-máy-windows).
+- ③ Chỉ có điện thoại → bấm **[Câu D](CAI_DAT_1_CAU.md#không-có-máy-tính)**, chép nguyên khối, dán vào chat mới, gửi. Không cài, không tải gì.
 
 Đọc thêm nếu muốn (không bắt buộc): `HIEU_LUOT_3_PHUT.md` · `BAN_GIAO_COPY_PASTE.md` · `BAT_DAU_5_PHUT.md` ·
 `CHUYEN_SANG_CLAUDE_CODE.md` (khi muốn chuyển sang Claude Code).
@@ -58,7 +59,7 @@ ngay trong Windows) trước. Làm 1 lần, mất khoảng 10 phút.
 giống hệt người dùng Mac.
 
 ### Cài vào Claude Code
-**Cách dễ nhất (người mới): làm theo `CAI_DAT_1_CAU.md`** — chép 1 câu, Claude tự soi an toàn rồi tự cài, tự gắn thanh
+**Cách dễ nhất (người mới): làm theo [`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)** — chép 1 câu, Claude tự soi an toàn rồi tự cài, tự gắn thanh
 trạng thái. Máy Windows: cài WSL trước, xem [mục trên](#cài-wsl-cho-máy-windows).
 
 **Cách khác — chỉ cho người đã quen Claude Code** (khoảng 1 phút): gõ từng dòng dưới đây vào ô chat của tab **Code**
@@ -69,7 +70,7 @@ trạng thái. Máy Windows: cài WSL trước, xem [mục trên](#cài-wsl-cho-
 ```
 Rồi mở lại Claude: dùng app → đóng hẳn app Claude rồi mở lại · dùng Terminal → gõ `/exit` rồi gõ `claude`.
 
-**Không có mạng, hoặc muốn gửi cho bạn qua Messenger?**
+**Muốn gửi cho bạn bè qua Messenger / Zalo?**
 1. Gửi 2 file `dist/toi-uu-token-CAI-DAT.txt` và `CAI_DAT_1_CAU.md`.
 2. Người nhận chép "Câu A" dán vào Claude Code — Claude soi an toàn, chờ "ok" rồi cài.
 
@@ -79,6 +80,8 @@ Chỉ khi cài bằng `/plugin`: chép câu sau gửi Claude —
 `Gắn thanh trạng thái của gói toi-uu-token (file statusline/statusline.py trong thư mục gói, tự tìm đường dẫn) vào ~/.claude/settings.json, và thêm "cleanupPeriodDays": 365 để Claude Code không xoá lịch sử sau 30 ngày.`
 
 ### Máy tự làm gì (chạy ngoài model nên tốn 0 token)
+Người mới bỏ qua bảng này được: cài bằng Câu A xong là máy tự bật hết. Bảng chỉ để tra khi muốn tắt bớt một món.
+
 | Móc | Khi nào · làm gì | Tắt riêng |
 |---|---|---|
 | Chặn đọc file lớn | Claude định đọc nguyên file to (>15KB) hoặc đọc lại file chưa đổi → chặn, bảo đọc từng đoạn | `TOI_UU_TOKEN_NO_BIGREAD=1` |
@@ -88,7 +91,6 @@ Chỉ khi cài bằng `/plugin`: chép câu sau gửi Claude —
 | Khung 5 giờ | Mỗi lần mở: khung 5 giờ còn bao lâu, đã dùng bao nhiêu so với khung thường ngày của bạn | `TOI_UU_TOKEN_NO_WINDOW=1` |
 | Gõ "tiếp" là làm tiếp | Sau `/clear` (hoặc mở lại trong 12 giờ) tự nạp bàn giao → bạn chỉ gõ "tiếp" (hoặc chữ `t`) | `TOI_UU_TOKEN_NO_HANDOFFLOAD=1` |
 | Lưu trước khi nén | Trước khi Claude tự nén chat thì lưu ý chính của bạn; nén xong nạp lại | `TOI_UU_TOKEN_NO_PRECOMPACT=1` |
-| Gom lệnh | Claude làm lẻ từng lệnh ≥3 lần liền → nhắc gom lại | `TOI_UU_TOKEN_NO_BATCH=1` |
 | Chặn vòng chờ vô hạn | Chặn lệnh chờ có thể chạy mãi không dừng | `TOI_UU_TOKEN_NO_LOOPGUARD=1` |
 | Nhắc "🧭 Tôi hiểu" | Tin nhắn dài → Claude tóm ý bạn ≤4 gạch trước khi làm | `TOI_UU_TOKEN_NO_RESTATE=1` |
 | Soát kế hoạch | Kế hoạch thiếu 3 dòng ⚡ Vật lý · ✂️ Tối giản · ⚖️ 80/20 → Claude tự thêm | `TOI_UU_TOKEN_NO_PLANCHECK=1` |
@@ -124,6 +126,8 @@ nghìn token mới nén (có trường hợp muộn hơn), trong khi mỗi bư�
 ---
 
 ## Tuỳ chỉnh / tắt
+Không cần chỉnh gì để dùng. Phần này cho người muốn đổi mức mặc định.
+
 | Biến môi trường | Mặc định | Ý nghĩa |
 |---|---|---|
 | `TOI_UU_TOKEN_OFF=1` | – | tắt mọi móc |

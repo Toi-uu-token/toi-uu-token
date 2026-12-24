@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for pre_compact_save, batch_nudge, loop_guard (stdlib only). Run: python3 tests/test_hooks_v03a.py"""
+"""Tests for pre_compact_save, loop_guard (stdlib only). Run: python3 tests/test_hooks_v03a.py"""
 import json, os, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -98,39 +98,6 @@ class PreCompactSave(Base):
     def test_bad_input_exit0(self):
         rc, _, err = run(self.S, {'hook_event_name': 'PreCompact', 'transcript_path': '/nonexistent'}, self.env)
         self.assertEqual((rc, err), (0, ''))
-
-
-class BatchNudge(Base):
-    S = os.path.join(H, 'batch_nudge.py')
-
-    def ev(self, k, tool='Bash'):
-        tp = os.path.join(self.d, 't.jsonl')
-        es = [human('go')]
-        for i in range(1, k + 1):
-            es += [turn(i), result(i)]
-        transcript(tp, es)
-        return {'tool_name': tool, 'transcript_path': tp, 'tool_use_id': 't%d_0' % k}
-
-    def test_fires_at_3(self):
-        rc, out, _ = run(self.S, self.ev(3))
-        self.assertEqual(rc, 0)
-        self.assertIn('Batch independent', json.loads(out)['hookSpecificOutput']['additionalContext'])
-
-    def test_not_at_2_or_4(self):
-        for k in (2, 4):
-            self.assertEqual(run(self.S, self.ev(k))[1], '', k)
-
-    def test_fires_again_at_8(self):
-        self.assertIn('Batch', run(self.S, self.ev(8))[1])
-
-    def test_parallel_turn_breaks_streak(self):
-        tp = os.path.join(self.d, 'p.jsonl')
-        transcript(tp, [human('go'), turn(1), result(1), turn(2), result(2), turn(3, n=2), result(3), turn(4), result(4)])
-        self.assertEqual(run(self.S, {'tool_name': 'Bash', 'transcript_path': tp, 'tool_use_id': 't4_0'})[1], '')
-
-    def test_switches_off(self):
-        for k in ('TOI_UU_TOKEN_OFF', 'TOI_UU_TOKEN_NO_BATCH'):
-            self.assertEqual(run(self.S, self.ev(3), {k: '1'})[1], '', k)
 
 
 class LoopGuard(Base):

@@ -66,7 +66,7 @@ Khi bắt đầu dự án mới, gõ:  /toi-uu-token:dung-doi-ai   (hoặc nói 
 
 ⑥ TẮT / GỠ
 • Tắt tạm cả gói:  thêm  export TOI_UU_TOKEN_OFF=1  vào ~/.zshrc rồi mở lại Terminal.
-• Tắt từng phần: TOI_UU_TOKEN_NO_BIGREAD · _NO_BUDGET · _NO_COLD · _NO_WINDOW · _NO_PRECOMPACT · _NO_BATCH ·
+• Tắt từng phần: TOI_UU_TOKEN_NO_BIGREAD · _NO_BUDGET · _NO_COLD · _NO_WINDOW · _NO_PRECOMPACT ·
   _NO_EARLYCOMPACT · _NO_LOOPGUARD · _NO_RESTATE · _NO_PLANCHECK · _NO_EFFORT · _NO_DELEGATE · _NO_DONATE (=1). Danh sách đủ: README.md.
 • Gỡ hẳn:  bash ~/.toi-uu-token/tools/uninstall.sh
 • settings.json cũ của bạn được sao lưu cạnh file gốc (đuôi .bak-toi-uu-token-...).

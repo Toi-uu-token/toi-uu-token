@@ -44,16 +44,6 @@
         ]
       },
       {
-        "matcher": "Bash|Read|Grep|Glob|Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/batch_nudge.py\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
         "matcher": "Write|Edit",
         "hooks": [
           {

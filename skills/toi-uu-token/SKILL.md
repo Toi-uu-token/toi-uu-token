@@ -109,7 +109,6 @@ Hooks run outside the model: 0 tokens. Every hook can be switched off alone, or 
 | cold_session | 7 | warns when you resume a session idle >1h | `TOI_UU_TOKEN_NO_COLD=1` |
 | window_budget | 11 | session start: how much of the account's 5h window is used | `TOI_UU_TOKEN_NO_WINDOW=1` |
 | pre_compact_save | 1 | before auto-compact saves your last requests, edited files and last answer; reloads them after | `TOI_UU_TOKEN_NO_PRECOMPACT=1` |
-| batch_nudge | 12 | nudge after 3+ single-command turns in a row | `TOI_UU_TOKEN_NO_BATCH=1` |
 | loop_guard | — | blocks wait-loops that never end (`while pgrep -f …` matching itself) | `TOI_UU_TOKEN_NO_LOOPGUARD=1` |
 | restate_nudge | tu-duy | long new request → reply opens with "🧭 My understanding" | `TOI_UU_TOKEN_NO_RESTATE=1` |
 | plan_check | tu-duy | plan without ⚡ / ✂️ / ⚖️ lines → reminder (warn-only; `TOI_UU_TOKEN_PLAN_STRICT=1` blocks) | `TOI_UU_TOKEN_NO_PLANCHECK=1` |

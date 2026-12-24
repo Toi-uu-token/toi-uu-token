@@ -29,9 +29,9 @@ cho app hiện nút Copy; không để lệnh lẫn trong câu chữ.
    Theo tình huống họ chọn, liệt kê các món dưới đây (chọn nhiều → gộp, bỏ trùng, tối đa 5 dòng, tính cả món tự nén), mỗi món 1 dòng đời
    thường, gắn số ①②③ của họ nếu khớp:
    - 1 Hết lượt 5 giờ → Nhắc bàn giao khi Claude làm 40 bước (②) [BUDGET] · Chặn Claude đọc nguyên file to (①) [BIGREAD] ·
-     Mở máy là báo khung 5 giờ còn bao lâu [WINDOW] · Nhắc Claude gom lệnh lẻ [BATCH]
+     Mở máy là báo khung 5 giờ còn bao lâu [WINDOW]
    - 2 Trần tuần → Việc nhẹ mà đang để mức suy nghĩ cao: nhắc bạn gõ `/effort medium` [EFFORT] · Việc sửa nhiều file đã rõ
-     bước: Claude giao cho "thợ" chạy model rẻ hơn [DELEGATE] · Chặn đọc nguyên file to (①) [BIGREAD] · Gom lệnh [BATCH]
+     bước: Claude giao cho "thợ" chạy model rẻ hơn [DELEGATE] · Chặn đọc nguyên file to (①) [BIGREAD]
    - 3 Quên/chậm → Nghỉ >1 giờ quay lại chat dài: báo trước tin sau sẽ đắt [COLD] · Sau `/clear` tự nạp bàn giao, bạn chỉ
      gõ "tiếp" [HANDOFFLOAD] · Lưu ý chính của bạn trước khi Claude tự nén chat [PRECOMPACT] · Claude tóm "🧭 Tôi hiểu"
      trước việc dài [RESTATE]

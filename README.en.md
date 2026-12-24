@@ -21,7 +21,6 @@ Restart Claude Code.
   - 5-hour window report at session start
   - early auto-compaction: sets `"autoCompactWindow": 170000` in `~/.claude/settings.json`, so a long chat compacts at about 140k tokens instead of about 370k on 1M-window models. Skipped if you already set or disabled auto-compaction. A compaction can take up to about a minute, costs tokens and may drop small details; Anthropic recommends the default. Switch: `TOI_UU_TOKEN_NO_EARLYCOMPACT=1`. With `/plugin` installs it turns on when you run `/toi-uu-token:bat-dau`; after `/plugin uninstall`, delete that key
   - save-before-compact
-  - batch nudge
   - endless wait-loop guard
   - "🧭 My understanding" nudge
   - plan check (warn-only)
