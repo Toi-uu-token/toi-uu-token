@@ -14,7 +14,7 @@ Dành cho người dùng Claude gói trả phí (Pro trở lên). Không làm ch
 2. Mở CAI_DAT_1_CAU.md, chép nguyên khối "Câu A", dán vào Claude Code, gửi.
    Claude đọc file trước (có gọi mạng / xoá file / đụng mật khẩu không), báo món trùng với đồ bạn đã có.
 3. Đọc 5 dòng Claude báo → gõ "ok". Thấy 4 dấu ✅ là xong — Claude hỏi bạn gặp tình huống nào, gõ số (vd: 1 3).
-   Cần: macOS hoặc Linux, có python3 (Windows: dùng trong WSL). Chạy lại file = cập nhật.
+   Cần: macOS hoặc Linux, có python3 (Windows: dùng câu trong CAI_WINDOWS.md). Chạy lại file = cập nhật.
 
 ② HẰNG NGÀY — bạn sẽ thấy gì, làm gì
 • Hiểu 1 điều: limit tính theo TÀI KHOẢN, theo cửa sổ 5 giờ (+ 1 trần tuần). Mở phiên mới KHÔNG có thêm lượt —

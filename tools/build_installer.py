@@ -8,6 +8,8 @@ import base64, hashlib, io, os, subprocess, sys, tarfile, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'toi-uu-token-CAI-DAT.txt')
+OUT_WIN = os.path.join(ROOT, 'dist', 'toi-uu-token-CAI-DAT-WINDOWS.py')
+TIN_WIN = os.path.join(ROOT, 'dist', 'toi-uu-token-TIN-NHAN-WINDOWS.txt')
 TIN = os.path.join(ROOT, 'dist', 'toi-uu-token-TIN-NHAN.txt')
 TIN_MO = ('Gửi bạn gói "Tối ưu token" cho Claude (gói Pro trở lên, cài trên máy tính): tải file toi-uu-token-CAI-DAT.txt '
           'kèm theo về máy, mở app Claude → tab Code, rồi chép NGUYÊN tin nhắn này dán vào và gửi.')
@@ -30,6 +32,9 @@ if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ]; then
   say "   Cài trên máy tính: mở app Claude → tab Code → chọn Local, rồi dán lại tin nhắn cài."
   exit 2
 fi
+# Git Bash trên Windows: máy thường không có python3, móc sẽ hỏng → dùng bộ cài riêng cho Windows.
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*)
+  say "❌ Máy này là Windows. Dùng câu cài cho Windows: https://github.com/Toi-uu-token/toi-uu-token/blob/main/CAI_WINDOWS.md"; exit 2;; esac
 # macOS chưa có Command Line Tools: /usr/bin/python3 là bản giả (chỉ bật hộp hỏi cài) → command -v vẫn qua; phải chạy thử.
 python3 -c 'import sys' >/dev/null 2>&1 || { say "❌ Máy chưa có python3 chạy được. Mac: nếu hiện hộp hỏi cài Command Line Tools → bấm Cài (Install), chờ xong rồi cài lại (hoặc chạy  xcode-select --install )."; exit 1; }
 CLAUDE_BIN="$(command -v claude || true)"
@@ -92,10 +97,12 @@ __GOI__
 
 def tracked_files():
     out = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    extra = ['tools/build_installer.py', 'tools/settings_merge.py', 'tools/uninstall.sh', 'HUONG_DAN.txt']
+    extra = ['tools/build_installer.py', 'tools/settings_merge.py', 'tools/uninstall.sh', 'tools/cai_windows.py',
+             'tools/go_windows.py', 'HUONG_DAN.txt']
     files = sorted(set(out.split()) | {f for f in extra if os.path.exists(os.path.join(ROOT, f))})
-    # TOM_TAT_CHO_LONG.md = ghi chú nội bộ cho người làm gói, không gửi người dùng
-    return [f for f in files if not f.startswith(('dist/', 'extras/')) and f != 'TOM_TAT_CHO_LONG.md']
+    # TOM_TAT_CHO_LONG.md, phat_hanh.sh = đồ nội bộ của người làm gói (có tên tài khoản), không gửi người dùng
+    noi_bo = ('TOM_TAT_CHO_LONG.md', 'tools/phat_hanh.sh')
+    return [f for f in files if not f.startswith(('dist/', 'extras/')) and f not in noi_bo]
 
 
 def check_hooks_packed(files):
@@ -124,6 +131,11 @@ def main():
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(TEMPLATE.replace('__SHA__', sha) + body + '\n')
     print(f'{OUT}  {os.path.getsize(OUT):,} bytes  {len(tracked_files())} files  sha256 {sha[:12]}')
+    mau = open(os.path.join(ROOT, 'tools', 'cai_windows.py'), encoding='utf-8').read()
+    assert mau.count("SHA = '__SHA__'") == 1
+    with open(OUT_WIN, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(mau.replace("SHA = '__SHA__'", f"SHA = '{sha}'") + '\n# __GOI__\n' + '\n'.join('# ' + d for d in body.split('\n')) + '\n')
+    print(f'{OUT_WIN}  {os.path.getsize(OUT_WIN):,} bytes')
     for skill in APP_SKILLS:
         build_skill_zip(skill)
     for skill in EXTRA_SKILLS:
@@ -140,6 +152,11 @@ def cau_a():
     return sau.split('```\n', 1)[1].split('\n```', 1)[0].strip()
 
 
+def cau_w():
+    """Khối ``` đầu tiên trong CAI_WINDOWS.md — 1 nguồn duy nhất cho trang, tin nhắn và test."""
+    return open(os.path.join(ROOT, 'CAI_WINDOWS.md'), encoding='utf-8').read().split('```\n', 1)[1].split('\n```', 1)[0].strip()
+
+
 def build_tin_nhan():
     """dist/toi-uu-token-TIN-NHAN.txt: chữ thuần để dán Zalo/Messenger (không ``` hay **), người nhận chép nguyên tin."""
     a = cau_a()
@@ -148,6 +165,11 @@ def build_tin_nhan():
     with open(TIN, 'w', encoding='utf-8') as f:
         f.write(txt)
     print(f'{TIN}  Câu A {len(a)} ký tự · tin nhắn {len(txt.strip())} ký tự')
+    w = cau_w() + '\n'
+    assert '```' not in w and '**' not in w, 'tin nhắn Windows lẫn markdown'
+    with open(TIN_WIN, 'w', encoding='utf-8') as f:
+        f.write(w)
+    print(f'{TIN_WIN}  {len(w.strip())} ký tự')
 
 
 APP_SKILLS = ('toi-uu-token', 'tu-duy-claude')

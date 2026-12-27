@@ -136,6 +136,8 @@ def main():
         for t in seg[1:]:
             if t.startswith('-'):
                 continue
+            if os.name == 'nt' and t[:1] == '/' and t[2:3] == '/':
+                t = t[1] + ':' + t[2:]       # Git Bash: /c/Users/... → c:/Users/...
             p = os.path.abspath(os.path.expanduser(t))
             if os.path.isfile(p):
                 check(p, sid, True)

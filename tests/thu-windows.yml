@@ -1,0 +1,48 @@
+# Chép vào .github/workflows/ của kho RIÊNG rồi đẩy nhánh thu-windows (kho công khai không cần file này).
+name: thu-windows
+on:
+  push:
+    branches: [thu-windows]
+jobs:
+  thu:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        git: [co, khong]
+        nha: ['lan', 'Nguyễn Văn A']
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Cài Python đúng lệnh trong câu cài
+        shell: pwsh
+        run: |
+          $t = Get-Date
+          winget install -e --id Python.Python.3.13 --scope user --silent --accept-package-agreements --accept-source-agreements
+          "winget: mã $LASTEXITCODE, $([int]((Get-Date) - $t).TotalSeconds) giây"
+          $p = "$env:LOCALAPPDATA\Programs\Python\Python313"
+          if (-not (Test-Path "$p\python.exe")) { "KHÔNG thấy $p\python.exe"; exit 1 }
+          $dich = "C:\Nha\${{ matrix.nha }}\AppData\Local\Programs\Python"
+          New-Item -ItemType Directory -Force $dich | Out-Null
+          Copy-Item -Recurse $p $dich
+      - name: Cài Claude Code
+        shell: pwsh
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude --version
+          (Get-Command claude -All).Source
+      - name: Bỏ Git cho giống máy người mới
+        if: matrix.git == 'khong'
+        shell: pwsh
+        run: Rename-Item 'C:\Program Files\Git' 'Git-an'
+      - name: Thử cài, chạy, gỡ
+        shell: pwsh
+        run: |
+          $c = (Get-Command claude.cmd -ErrorAction SilentlyContinue).Source
+          & "C:\Nha\${{ matrix.nha }}\AppData\Local\Programs\Python\Python313\python.exe" -X utf8 tests\thu_tren_windows.py "C:\Nha\${{ matrix.nha }}" $c
+          exit $LASTEXITCODE
+      - name: Nhật ký Claude Code nếu hỏng
+        if: failure()
+        shell: pwsh
+        run: Get-Content -Encoding utf8 "$env:RUNNER_TEMP\claude.log" -ErrorAction SilentlyContinue | Select-Object -Last 60 | ForEach-Object { $_.Substring(0, [Math]::Min(1500, $_.Length)) }

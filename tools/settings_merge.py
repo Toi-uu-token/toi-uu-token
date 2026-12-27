@@ -50,6 +50,9 @@ try:
         if bo:
             notes.append(f'gỡ {bo} móc của bản cũ token-diet')
     cmd = f'python3 "{os.path.join(dest, "statusline", "statusline.py")}"'
+    if os.name == 'nt':  # Windows không có lệnh python3; gạch chéo xuôi + python không nháy = chạy được cả Git Bash lẫn PowerShell
+        from cai_windows import lenh_py
+        cmd = f'{lenh_py(sys.executable)} "{dest}/statusline/statusline.py"'.replace('\\', '/')
     cur = s.get('statusLine')
     if not cur or 'toi-uu-token' in json.dumps(cur) or 'token-diet' in json.dumps(cur):  # token-diet = tên cũ ≤0.3
         s['statusLine'] = {'type': 'command', 'command': cmd}

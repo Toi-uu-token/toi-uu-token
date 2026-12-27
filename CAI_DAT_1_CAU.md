@@ -2,8 +2,9 @@
 
 > Cho người dùng Claude **gói trả phí, từ Pro trở lên** (~600k₫/tháng). Không dùng cho tài khoản miễn phí.
 
-**Có máy tính (Mac / Windows):**
-Máy **Windows**: cài WSL trước (khoảng 10 phút), xem [Cài WSL cho máy Windows](README.md#cài-wsl-cho-máy-windows).
+**Máy Windows:** 👉 sang trang **[`CAI_WINDOWS.md`](CAI_WINDOWS.md)**, chép 1 câu là xong. Câu A dưới đây chỉ cho Mac / Linux.
+
+**Máy Mac / Linux:**
 
 1. Tải file [`toi-uu-token-CAI-DAT.txt`](https://github.com/Toi-uu-token/toi-uu-token/raw/main/dist/toi-uu-token-CAI-DAT.txt)
    về máy. Bấm link mà thấy trang toàn chữ → chuột phải vào trang → **Lưu thành (Save As)** vào thư mục Tải về.
@@ -15,7 +16,7 @@ Máy **Windows**: cài WSL trước (khoảng 10 phút), xem [Cài WSL cho máy 
 
 **Chỉ có điện thoại:** xem mục [Không có máy tính](#không-có-máy-tính) ở dưới.
 
-## Câu A — máy tính của bạn
+## Câu A — máy Mac / Linux của bạn
 ```
 Cài giúp tôi gói "Tối ưu token". File cài tên bắt đầu bằng toi-uu-token-CAI-DAT, thường ở thư mục Tải về (Downloads) hoặc Zalo Received Files — không thấy thì tìm trong thư mục nhà, lấy file mới nhất. CHƯA cài gì cho tới khi tôi gõ "ok":
 1. Bạn đang chạy trên máy tính của tôi hay máy chủ Cloud? Nếu Cloud → dừng, bảo tôi mở app Claude trên máy tính → tab Code → chọn Local rồi dán lại tin này.

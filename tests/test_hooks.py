@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for toi-uu-token hooks + token_report (stdlib only). Run: python3 tests/test_hooks.py"""
-import json, os, re, shutil, subprocess, sys, tempfile, time, unittest
+import json, os, re, shlex, shutil, subprocess, sys, tempfile, time, unittest
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -76,13 +76,13 @@ class BigReadGuard(Base):
         self.assertEqual(run(self.S, self.ev('Read', {'file_path': self.small}))[0], 0)
 
     def test_blocks_cat_big_file(self):
-        self.assertEqual(run(self.S, self.ev('Bash', {'command': f'cat {self.big}'}))[0], 2)
+        self.assertEqual(run(self.S, self.ev('Bash', {'command': f'cat {shlex.quote(self.big)}'}))[0], 2)
 
     def test_allows_cat_piped_to_filter(self):
-        self.assertEqual(run(self.S, self.ev('Bash', {'command': f'cat {self.big} | grep foo'}))[0], 0)
+        self.assertEqual(run(self.S, self.ev('Bash', {'command': f'cat {shlex.quote(self.big)} | grep foo'}))[0], 0)
 
     def test_escape_hatch_full_read(self):
-        self.assertEqual(run(self.S, self.ev('Bash', {'command': f'cat {self.big}  # FULL-READ'}))[0], 0)
+        self.assertEqual(run(self.S, self.ev('Bash', {'command': f'cat {shlex.quote(self.big)}  # FULL-READ'}))[0], 0)
 
     def test_blocks_reread_unchanged(self):
         self.assertEqual(run(self.S, self.ev('Read', {'file_path': self.mid}))[0], 0)
