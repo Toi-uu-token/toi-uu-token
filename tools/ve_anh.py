@@ -59,8 +59,8 @@ ANH = {
             'tab <b>Code</b> → dán, gửi.</p><p>Claude <b>soi file trước</b> rồi chờ bạn gõ <b>ok</b>. Claude xin phép '
             'vài lần (nút <b>Allow / Cho phép</b>) — cứ bấm cho phép.</p>'),
         the(2, 'Chỉ có điện thoại', '<p>Không cần cài: chép <b>Câu D</b> trong CAI_DAT_1_CAU.md, dán vào chat mới, gửi.</p>'),
-        the('', 'Cài xong', '<p>Claude hỏi bạn <b>1 câu</b> rồi đo luôn trên máy bạn. Từ lần sau: máy nhắc thì gõ '
-            '<b>/clear</b> rồi <b>tiếp</b>.</p>'),
+        the('', 'Cài xong', '<p>Claude hỏi bạn <b>1 câu</b> rồi đo luôn trên máy bạn. Từ lần sau cứ làm tiếp; '
+            'nghỉ <b>hơn 1 giờ</b> quay lại thì máy nhắc cách đỡ tốn.</p>'),
     ], 'Gói trả phí từ Pro trở lên · Ra ngoài vẫn dùng được (/rc): xem CAI_DAT_1_CAU.md'),
     '1-hieu-luot': ('Hiểu lượt Claude trong 3 phút', 'Vì sao hay bị hết lượt — và làm gì để dùng lâu hơn', [
         the(1, 'Lượt tính theo TÀI KHOẢN',
@@ -85,9 +85,9 @@ ANH = {
         the('', 'Khi nào?', '<div class="chips"><span class="chip">Khi máy nhắc</span>'
             '<span class="chip">Đổi sang việc khác</span><span class="chip">Claude bắt đầu quên</span></div>'),
         the(1, 'Claude Code (đã cài gói) — tự động', ds(
-            'Máy <b>tự nhắc</b> khi phiên đã dài',
-            'Claude <b>tự ghi</b> bàn giao (file HANDOFF.md = giấy bàn giao, cứ để yên)',
-            'Bạn gõ <b>/clear</b>',
+            'Chat dài: Claude <b>tự ghi</b> bàn giao, <b>tự tóm tắt</b> rồi làm tiếp',
+            'Nghỉ <b>hơn 1 giờ</b> quay lại: máy nhắc, bạn gõ <b>bàn giao</b>',
+            'Rồi gõ <b>/clear</b>',
             'Gõ <b>tiếp</b> — Claude tự đọc bàn giao, làm tiếp')),
         the(2, 'App chat (đã dán Câu D)', ds(
             'Chat dài → Claude <b>tự viết</b> khối BÀN GIAO',

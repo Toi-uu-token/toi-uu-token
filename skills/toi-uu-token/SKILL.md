@@ -24,7 +24,7 @@ So: **short sessions, small base, nothing big pasted into the context.** Every r
 
 ### 1. One task per session; hand off at ~40 calls or ≥150k context
 - **Do:** when a session hits ~40 tool calls or ~150k context, write a ≤10-line handoff note (goal, done, numbers,
-  next step, files), clear the session (`/clear` or new chat), resume with one word: "tiếp"/"continue" (with the plugin installed, HANDOFF.md is reloaded after /clear; without it, say "Read HANDOFF.md and continue").
+  next step, files) and keep going; early auto-compaction shortens the chat. Suggest `/clear` only when the user comes back after more than 1 hour. In the chat apps, move to a new chat instead. After a `/clear`, resume with one word: "tiếp"/"continue" (with the plugin installed, HANDOFF.md is reloaded after /clear; without it, say "Read HANDOFF.md and continue").
 - **Why:** turn 41 re-pays for turns 1–40. Quadratic growth means two 30-turn sessions cost about half of one 60-turn session.
 - **Number:** context median fell to ~90k and the share of calls above 150k from 16% to 5% after adopting this.
 
@@ -105,8 +105,8 @@ Hooks run outside the model: 0 tokens. Every hook can be switched off alone, or 
 |---|---|---|---|
 | big_read_guard | 3 | blocks reading a >15KB file whole; says how to read a slice | `TOI_UU_TOKEN_NO_BIGREAD=1` |
 | early_compact | 1 | `autoCompactWindow: 170000` → long chats auto-compact at ~140k; never overrides the user's own setting | `TOI_UU_TOKEN_NO_EARLYCOMPACT=1` |
-| session_budget | 1 | nudge to hand off at 40 calls / 150k context (no /clear needed while early compaction is on) | `TOI_UU_TOKEN_NO_BUDGET=1` |
-| cold_session | 7 | warns when you resume a session idle >1h | `TOI_UU_TOKEN_NO_COLD=1` |
+| session_budget | 1 | nudge to hand off at 40 calls / 150k context (saves the note, keeps going, never suggests /clear) | `TOI_UU_TOKEN_NO_BUDGET=1` |
+| cold_session | 7 | warns when you resume a session idle >1h; the only hook that suggests /clear | `TOI_UU_TOKEN_NO_COLD=1` |
 | window_budget | 11 | session start: how much of the account's 5h window is used | `TOI_UU_TOKEN_NO_WINDOW=1` |
 | pre_compact_save | 1 | before auto-compact saves your last requests, edited files and last answer; reloads them after | `TOI_UU_TOKEN_NO_PRECOMPACT=1` |
 | loop_guard | — | blocks wait-loops that never end (`while pgrep -f …` matching itself) | `TOI_UU_TOKEN_NO_LOOPGUARD=1` |

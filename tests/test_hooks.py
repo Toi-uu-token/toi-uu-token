@@ -117,7 +117,7 @@ class SessionBudget(Base):
         self.assertIn('HANDOFF', json.loads(outs[2])['hookSpecificOutput']['additionalContext'])
         self.assertIn('Claude đã làm 3 bước trong phiên này', seen(outs[2]))   # R1
         self.assertNotIn('lượt', seen(outs[2]))
-        self.assertIn('/clear rồi gõ: tiếp', seen(outs[2]))
+        self.assertNotIn('/clear', seen(outs[2]))   # chỉ cold_session (>1 giờ) mới khuyên /clear
         o = json.loads(run(self.S, dict(self.ev(), session_id=self.sid + '-auto'),
                            {'TOI_UU_TOKEN_CALLS': '1', 'CLAUDE_CODE_AUTO_COMPACT_WINDOW': '170000'})[1])
         self.assertIn('không cần /clear', o['hookSpecificOutput']['additionalContext'].split('[tell the user]', 1)[1])                         # auto-compaction: no /clear

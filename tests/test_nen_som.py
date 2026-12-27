@@ -38,7 +38,7 @@ class NenSom(unittest.TestCase):
             return json.load(f)
 
     def nhac(self, model='claude-opus-5-6', **env):
-        """Lời nhắc 40 bước: True = 'máy sẽ tự nén', False = 'gõ /clear'."""
+        """Lời nhắc 40 bước: True = 'máy sẽ tự nén', False = 'Claude tự ghi bàn giao rồi làm tiếp'."""
         tp = os.path.join(self.d, 't.jsonl')
         self.ghi({'type': 'assistant', 'message': {'model': model, 'usage': {'input_tokens': 9}}}, tp)
         self.n = getattr(self, 'n', 0) + 1

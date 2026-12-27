@@ -25,13 +25,11 @@ Dành cho người dùng Claude gói trả phí (Pro trở lên). Không làm ch
 • Mỗi lần mở, máy báo khung 5 giờ: còn bao lâu, đã dùng bao nhiêu so với khung thường ngày của bạn.
 • Chat dài tới khoảng 140 nghìn token → Claude tự tóm tắt ("nén") rồi làm tiếp. Có thể dừng tới khoảng 1 phút,
   bạn không phải gõ gì. Không thích: nói với Claude "tắt nén sớm" (bật lại: "bật nén sớm"), có hiệu lực từ lần mở sau.
-• Xong hẳn một việc, sang việc khác → gõ:
-     /clear
-  Đây là thói quen tiết kiệm NHẤT.
 • Claude làm tới 40 bước hoặc chat quá dài → máy nhắc 1 lần, Claude tự ghi bàn giao. Máy báo "sẽ tự nén" thì bạn không
-  phải làm gì. Nếu bạn đã tắt nén sớm, máy sẽ bảo gõ /clear rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở.
+  phải làm gì. Bạn đã tắt nén sớm thì Claude vẫn tự ghi bàn giao rồi làm tiếp.
 • Claude bị chặn đọc cả file lớn (>15KB): bình thường — Claude sẽ tự đọc từng đoạn. Bạn không phải làm gì.
 • Quay lại chat dài sau >1 tiếng → máy cảnh báo "phiên nguội". Gõ "bàn giao" → /clear → "tiếp" thay vì gõ tiếp.
+  Đây là lúc DUY NHẤT máy khuyên bạn gõ /clear.
 
 ③ MỖI TUẦN (1 phút)
 Gõ  /toi-uu-token:token-report  → xem tuần này tốn ở đâu + 1 việc nên sửa. Chỉ sửa 1 việc mỗi tuần.

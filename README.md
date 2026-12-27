@@ -86,8 +86,8 @@ Người mới bỏ qua bảng này được: cài bằng Câu A xong là máy t
 |---|---|---|
 | Chặn đọc file lớn | Claude định đọc nguyên file to (>15KB) hoặc đọc lại file chưa đổi → chặn, bảo đọc từng đoạn | `TOI_UU_TOKEN_NO_BIGREAD=1` |
 | Tự nén sớm | Chat dài tới khoảng 140 nghìn token → Claude tự tóm tắt rồi làm tiếp, bạn không phải gõ gì ([nói rõ hơn](#tự-nén-sớm)) | `TOI_UU_TOKEN_NO_EARLYCOMPACT=1` |
-| Nhắc bàn giao | Claude làm tới 40 bước hoặc chat quá dài (150k) → Claude tự ghi bàn giao. Tự nén sớm đang bật thì bạn không phải làm gì; đang tắt thì bạn gõ `/clear` rồi `tiếp` (hoặc chỉ `t`) | `TOI_UU_TOKEN_NO_BUDGET=1` |
-| Cảnh báo phiên nguội | Quay lại chat dài sau >1 giờ → báo tin kế tiếp sẽ đắt, nên bàn giao | `TOI_UU_TOKEN_NO_COLD=1` |
+| Nhắc bàn giao | Claude làm tới 40 bước hoặc chat quá dài (150k) → Claude tự ghi bàn giao. rồi làm tiếp, bạn không phải làm gì | `TOI_UU_TOKEN_NO_BUDGET=1` |
+| Cảnh báo phiên nguội | Quay lại chat dài sau >1 giờ → báo tin kế tiếp sẽ đắt, khuyên bàn giao rồi `/clear` (lúc duy nhất gói khuyên `/clear`) | `TOI_UU_TOKEN_NO_COLD=1` |
 | Khung 5 giờ | Mỗi lần mở: khung 5 giờ còn bao lâu, đã dùng bao nhiêu so với khung thường ngày của bạn | `TOI_UU_TOKEN_NO_WINDOW=1` |
 | Gõ "tiếp" là làm tiếp | Sau `/clear` (hoặc mở lại trong 12 giờ) tự nạp bàn giao → bạn chỉ gõ "tiếp" (hoặc chữ `t`) | `TOI_UU_TOKEN_NO_HANDOFFLOAD=1` |
 | Lưu trước khi nén | Trước khi Claude tự nén chat thì lưu ý chính của bạn; nén xong nạp lại | `TOI_UU_TOKEN_NO_PRECOMPACT=1` |

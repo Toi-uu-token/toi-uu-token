@@ -2,8 +2,8 @@
 """toi-uu-token: nudge once when a session reaches 40 tool calls or 150k context (PostToolUse). Never blocks.
 
 Counts tool calls per session in a temp file; context = last assistant usage in the transcript.
-The nudge asks the model to write a <=10-line handoff note (HANDOFF.md) and tells the user to /clear.
-When auto-compaction is set to run early (early_compact.nen_som) it says no /clear is needed instead.
+The nudge asks the model to write a <=10-line handoff note (HANDOFF.md) and keep going. It never suggests /clear:
+only cold_session.py does, when the user comes back after more than 1 hour.
 Repeats every further 40 calls. Disable: TOI_UU_TOKEN_OFF=1 or TOI_UU_TOKEN_NO_BUDGET=1. Tune: TOI_UU_TOKEN_CALLS, TOI_UU_TOKEN_CTX.
 """
 import json, os, sys, tempfile
@@ -56,17 +56,13 @@ def main():
         pass
     if not why:
         return
-    msg = (f'[toi-uu-token] This session has reached {why}. Every further turn re-pays the whole context. '
-           'Finish the current small step, then write a <=10-line HANDOFF.md (goal, done + key numbers, state, '
-           'exact next step) and tell the user, in their language: "/clear rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở" (English: "/clear, then type: continue"). '
-           'End your reply with the command `/clear` ALONE in its own fenced code block (the phone app then shows a Copy button), and right under it one line: "Phiên mới gõ: t" (English: "New session: type t"). '
-           'The handoff_load hook reloads HANDOFF.md after /clear, so nothing needs to be pasted.')
     auto = nen_som(ev.get('cwd') or '', model)
-    if auto:
-        msg = (f'[toi-uu-token] This session has reached {why}. Auto-compaction is on: no /clear needed. Finish the '
-               'current small step, then write a <=10-line HANDOFF.md (goal, done + key numbers, state, exact next step) '
-               'so the work survives the compaction, and keep going. Tell the user at most one short line, in their '
-               'language: "máy tự nén, không cần /clear" (English: "auto-compaction on, no /clear needed").')
+    msg = (f'[toi-uu-token] This session has reached {why}. Finish the current small step, then write a <=10-line HANDOFF.md '
+           '(goal, done + key numbers, state, exact next step) so the work survives a compaction, and keep going. '
+           'Do not suggest /clear: this plugin suggests it only when the user comes back after more than 1 hour. ')
+    msg += ('Auto-compaction is on: tell the user at most one short line, in their language: "máy tự nén, không cần /clear" '
+            '(English: "auto-compaction on, no /clear needed").' if auto else
+            'Tell the user at most one short line, in their language: "đã lưu bàn giao, làm tiếp" (English: "handoff saved, continuing").')
     out = {'hookSpecificOutput': {'hookEventName': 'PostToolUse', 'additionalContext': msg}}
     if said:
         out['hookSpecificOutput']['additionalContext'] += (' The user already saw this tip once in this session — '
@@ -74,8 +70,8 @@ def main():
     else:
         out['hookSpecificOutput']['additionalContext'] += noi(vi(f'Tối ưu token: {why_vi}. Máy sẽ tự nén, bạn không cần /clear.',
                                    f'toi-uu-token: {why} — auto-compaction on, no /clear needed.') if auto else
-                                vi(f'Tối ưu token: {why_vi}. Claude sẽ tự ghi bàn giao — xong bạn gõ /clear rồi gõ: tiếp (hoặc chỉ gõ t) để làm tiếp việc đang dở',
-                                   f'toi-uu-token: {why} — time to hand off and /clear.'))
+                                vi(f'Tối ưu token: {why_vi}. Claude tự ghi bàn giao rồi làm tiếp, bạn không phải làm gì.',
+                                   f'toi-uu-token: {why} — Claude saves a handoff note and keeps going.'))
     print(json.dumps(out, ensure_ascii=False))
 
 
