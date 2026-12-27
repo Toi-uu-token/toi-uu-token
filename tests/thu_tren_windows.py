@@ -96,7 +96,7 @@ def main():
     with open(os.path.join(cfg, 'settings.json'), encoding='utf-8') as f:
         s = json.load(f)
     kiem('giữ cài đặt cũ của người dùng', s.get('model') == 'sonnet' and s['env']['GHI_CHU'] == 'giữ nguyên')
-    kiem('bật tự nén sớm', s.get('autoCompactWindow') == 170000)
+    kiem('bật tự nén sớm', s.get('autoCompactWindow') == 233000)
     kiem('plugin đã bật', (s.get('enabledPlugins') or {}).get('toi-uu-token@toi-uu-token') is True, json.dumps(s)[:300])
 
     print('== 2. Lệnh trong thanh trạng thái + tài liệu chạy được ở từng loại dòng lệnh', flush=True)

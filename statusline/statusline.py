@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(ROOT, 'hooks'))
 from _transcript import last_usage, vi  # noqa: E402
 
 CALLS = int(os.environ.get('TOI_UU_TOKEN_CALLS', 40))
-CTX = int(os.environ.get('TOI_UU_TOKEN_CTX', 150_000))
+CTX = int(os.environ.get('TOI_UU_TOKEN_CTX', 185_000))
 
 
 def calls(sid):

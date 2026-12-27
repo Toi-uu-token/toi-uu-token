@@ -134,12 +134,12 @@ class SessionBudget(Base):
 
     def test_nudges_on_big_context_once(self):
         tp = os.path.join(self.d, 't.jsonl')
-        transcript(tp, 160_000, 1)
+        transcript(tp, 190_000, 1)
         o1 = run(self.S, self.ev(tp))[1]
         o2 = run(self.S, self.ev(tp))[1]
-        self.assertIn('160k', json.loads(o1)['hookSpecificOutput']['additionalContext'])
-        self.assertIn('chat đã quá dài', seen(o1))   # R3: không nói "ngữ cảnh 160k"
-        self.assertNotIn('160k', seen(o1))
+        self.assertIn('190k', json.loads(o1)['hookSpecificOutput']['additionalContext'])
+        self.assertIn('chat đã quá dài', seen(o1))   # R3: không nói "ngữ cảnh 190k"
+        self.assertNotIn('190k', seen(o1))
         self.assertEqual(o2.strip(), '')
 
     def test_off_switch(self):

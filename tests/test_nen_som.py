@@ -50,13 +50,13 @@ class NenSom(unittest.TestCase):
     def test_bat_khi_trong_giu_khoa_khac(self):
         self.ghi({'model': 'opus', 'env': {'A': '1'}})
         self.assertIn('NEN_SOM=bat', self.chay(S, 'bat'))
-        self.assertEqual(self.doc(), {'model': 'opus', 'env': {'A': '1'}, 'autoCompactWindow': 170000})
+        self.assertEqual(self.doc(), {'model': 'opus', 'env': {'A': '1'}, 'autoCompactWindow': 233000})
         self.assertTrue(os.path.exists(self.dau))
         self.assertIn('NEN_SOM=bat', self.chay(S, 'bat'))        # chạy lần 2 không đổi gì
 
     def test_chua_co_settings(self):
         self.assertIn('NEN_SOM=bat', self.chay(S, 'bat'))
-        self.assertEqual(self.doc(), {'autoCompactWindow': 170000})
+        self.assertEqual(self.doc(), {'autoCompactWindow': 233000})
 
     def test_khong_de_len_thu_nguoi_dung_da_dat(self):
         for s in ({'autoCompactWindow': 300000}, {'autoCompactWindow': 'auto'}, {'autoCompactEnabled': False},
@@ -86,7 +86,7 @@ class NenSom(unittest.TestCase):
         self.assertEqual(self.doc(), {'env': {'TOI_UU_TOKEN_NO_EARLYCOMPACT': '1'}})
         self.assertIn('NEN_SOM=tat', self.chay(S, 'bat'))        # cài lại không tự bật
         self.assertIn('NEN_SOM=bat', self.chay(S, 'bat', '--lai', TOI_UU_TOKEN_NO_EARLYCOMPACT='1'))
-        self.assertEqual(self.doc(), {'autoCompactWindow': 170000})
+        self.assertEqual(self.doc(), {'autoCompactWindow': 233000})
 
     def test_nguoi_dung_tu_xoa_hoac_tu_doi(self):
         self.chay(S, 'bat')
@@ -102,10 +102,34 @@ class NenSom(unittest.TestCase):
         self.assertFalse(os.path.exists(self.p))                 # móc không tự bật cho ai
         self.chay(S, 'bat')
         self.assertEqual(self.chay(S), '')
-        self.assertEqual(self.doc(), {'autoCompactWindow': 170000})
+        self.assertEqual(self.doc(), {'autoCompactWindow': 233000})
         self.chay(S, TOI_UU_TOKEN_NO_EARLYCOMPACT='1')
         self.assertEqual(self.doc(), {})
         self.assertFalse(os.path.exists(self.dau))
+
+    def test_nang_muc_cu_cua_goi(self):
+        # 0.4.21: máy đã cài bản cũ (170000 + dấu của gói) → cài lại thì nâng; số người dùng tự đặt thì không đụng
+        os.makedirs(os.path.dirname(self.dau), exist_ok=True)
+        json.dump({'autoCompactWindow': 170000}, open(self.dau, 'w'))
+        self.ghi({'autoCompactWindow': 170000})
+        self.assertIn('NEN_SOM=bat', self.chay(S, 'bat'))
+        self.assertEqual(self.doc(), {'autoCompactWindow': 233000})
+        self.assertEqual(json.load(open(self.dau)), {'autoCompactWindow': 233000})
+        self.ghi({'autoCompactWindow': 170000}); os.remove(self.dau)      # không có dấu = người dùng tự đặt
+        self.chay(S, 'bat')
+        self.assertEqual(self.doc(), {'autoCompactWindow': 170000})
+
+    def test_moc_nhac_truoc_luc_nen(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(S)))
+        import session_budget as b
+        cu = {k: os.environ.pop(k, None) for k in ('CLAUDE_CODE_AUTO_COMPACT_WINDOW', 'CLAUDE_AUTOCOMPACT_PCT_OVERRIDE')}
+        try:
+            for w, moc in (('233000', 185_000), ('170000', 122_000), ('1m', 185_000)):
+                os.environ['CLAUDE_CODE_AUTO_COMPACT_WINDOW'] = w
+                self.assertEqual(b.moc_ctx(self.cwd, 'opus-5-6'), moc, w)
+        finally:
+            os.environ.pop('CLAUDE_CODE_AUTO_COMPACT_WINDOW', None)
+            os.environ.update({k: v for k, v in cu.items() if v is not None})
 
     def test_loi_nhac_40_buoc(self):
         self.assertFalse(self.nhac())
@@ -115,15 +139,15 @@ class NenSom(unittest.TestCase):
         self.assertFalse(self.nhac(CLAUDE_AUTOCOMPACT_PCT_OVERRIDE='50'))   # 50% của 1 triệu = 500k, không sớm
         self.assertTrue(self.nhac(CLAUDE_AUTOCOMPACT_PCT_OVERRIDE='20'))
         self.assertTrue(self.nhac(CLAUDE_AUTOCOMPACT_PCT_OVERRIDE='60', CLAUDE_CODE_AUTO_COMPACT_WINDOW='400k'))
-        self.ghi({'autoCompactWindow': 170000})
+        self.ghi({'autoCompactWindow': 233000})
         self.assertTrue(self.nhac())
         self.assertFalse(self.nhac(DISABLE_AUTO_COMPACT='1'))
-        self.ghi({'autoCompactWindow': 170000, 'autoCompactEnabled': False})
+        self.ghi({'autoCompactWindow': 233000, 'autoCompactEnabled': False})
         self.assertFalse(self.nhac())
-        self.ghi({'autoCompactWindow': 170000, 'modelSettings': {'claude-opus-5-6': {'autoCompactWindow': 'auto'}}})
+        self.ghi({'autoCompactWindow': 233000, 'modelSettings': {'claude-opus-5-6': {'autoCompactWindow': 'auto'}}})
         self.assertFalse(self.nhac())
         self.assertTrue(self.nhac('claude-haiku-5-5'))           # bản riêng của model khác không ảnh hưởng
-        self.ghi({'autoCompactWindow': 170000})
+        self.ghi({'autoCompactWindow': 233000})
         self.ghi({'autoCompactWindow': 900000}, os.path.join(self.cwd, '.claude', 'settings.json'))
         self.assertFalse(self.nhac())                            # dự án thắng máy
 

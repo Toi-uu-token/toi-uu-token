@@ -80,7 +80,7 @@ class HopCat(unittest.TestCase):
         self.assertIn(f'plugin uninstall {OLD}@{OLD}', open(self.log).read())
         s = self.settings()
         self.assertIn('.toi-uu-token', s['statusLine']['command'])
-        self.assertEqual(s['autoCompactWindow'], 170000)    # tự nén sớm: cài thì có, gỡ thì mất
+        self.assertEqual(s['autoCompactWindow'], 233000)    # tự nén sớm: cài thì có, gỡ thì mất
         self.assertIn('tự nén sớm', r.stdout)
         self.assertEqual(s['model'], 'giu')
         self.assertEqual(s['enabledPlugins'], {'khac@khac': True})          # N2: bỏ bản cũ, giữ plugin khác
@@ -121,6 +121,11 @@ class HopCat(unittest.TestCase):
         md = open(os.path.join(ROOT, 'CAI_DAT_1_CAU.md'), encoding='utf-8').read()
         cau_a = md.split('## Câu A', 1)[1].split('```\n', 1)[1].split('\n```', 1)[0].strip()
         self.assertIn(cau_a, txt)
+        win = open(os.path.join(ROOT, 'CAI_WINDOWS.md'), encoding='utf-8').read()
+        self.assertIn('```\n' + cau_a + '\n```', win)      # Long 27/12: 1 câu cho mọi máy, 2 trang không được lệch
+        for f in ('toi-uu-token-CAI-DAT-WINDOWS.py', 'toi-uu-token-CAI-DAT.txt'):
+            self.assertIn('https://github.com/Toi-uu-token/toi-uu-token/raw/main/dist/' + f, cau_a)
+            self.assertTrue(os.path.exists(os.path.join(ROOT, 'dist', f)), f)
 
 
 if __name__ == '__main__':

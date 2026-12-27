@@ -1,6 +1,6 @@
 ---
 name: toi-uu-token
-description: Cut the token cost of Claude sessions without losing output quality, and stop hitting the usage limit. Use when a session is getting long (≈40 tool calls or ≥150k context), before reading a big file/log/CSV/JSON or an image, when editing a large file, when planning many tool calls, when returning to a chat after a break of an hour or more, when the user says "out of tokens", "hit the usage limit", "5-hour limit", "weekly limit", "hết token", "hết lượt", "hết limit", "tốn token", "too expensive", "slow", "save tokens", "tắt nén sớm", "bật nén sớm", or asks how to measure token usage. Works in Claude Code, the Claude apps (claude.ai / Desktop / phone) and the Claude API.
+description: Cut the token cost of Claude sessions without losing output quality, and stop hitting the usage limit. Use when a session is getting long (≈40 tool calls or ≥185k context), before reading a big file/log/CSV/JSON or an image, when editing a large file, when planning many tool calls, when returning to a chat after a break of an hour or more, when the user says "out of tokens", "hit the usage limit", "5-hour limit", "weekly limit", "hết token", "hết lượt", "hết limit", "tốn token", "too expensive", "slow", "save tokens", "tắt nén sớm", "bật nén sớm", or asks how to measure token usage. Works in Claude Code, the Claude apps (claude.ai / Desktop / phone) and the Claude API.
 ---
 
 # toi-uu-token — 12 rules to stop the big token wastes in Claude
@@ -22,8 +22,8 @@ So: **short sessions, small base, nothing big pasted into the context.** Every r
 
 ## The 12 rules
 
-### 1. One task per session; hand off at ~40 calls or ≥150k context
-- **Do:** when a session hits ~40 tool calls or ~150k context, write a ≤10-line handoff note (goal, done, numbers,
+### 1. One task per session; hand off at ~40 calls or ≥185k context
+- **Do:** when a session hits ~40 tool calls or ~185k context, write a ≤10-line handoff note (goal, done, numbers,
   next step, files) and keep going; early auto-compaction shortens the chat. Suggest `/clear` only when the user comes back after more than 1 hour. In the chat apps, move to a new chat instead. After a `/clear`, resume with one word: "tiếp"/"continue" (with the plugin installed, HANDOFF.md is reloaded after /clear; without it, say "Read HANDOFF.md and continue").
 - **Why:** turn 41 re-pays for turns 1–40. Quadratic growth means two 30-turn sessions cost about half of one 60-turn session.
 - **Number:** context median fell to ~90k and the share of calls above 150k from 16% to 5% after adopting this.
@@ -104,8 +104,8 @@ Hooks run outside the model: 0 tokens. Every hook can be switched off alone, or 
 | Hook | Rule | What it does | Switch off |
 |---|---|---|---|
 | big_read_guard | 3 | blocks reading a >15KB file whole; says how to read a slice | `TOI_UU_TOKEN_NO_BIGREAD=1` |
-| early_compact | 1 | `autoCompactWindow: 170000` → long chats auto-compact at ~140k; never overrides the user's own setting | `TOI_UU_TOKEN_NO_EARLYCOMPACT=1` |
-| session_budget | 1 | nudge to hand off at 40 calls / 150k context (saves the note, keeps going, never suggests /clear) | `TOI_UU_TOKEN_NO_BUDGET=1` |
+| early_compact | 1 | `autoCompactWindow: 233000` → long chats auto-compact at ~200k; never overrides the user's own setting | `TOI_UU_TOKEN_NO_EARLYCOMPACT=1` |
+| session_budget | 1 | nudge to hand off at 40 calls / 185k context (saves the note, keeps going, never suggests /clear) | `TOI_UU_TOKEN_NO_BUDGET=1` |
 | cold_session | 7 | warns when you resume a session idle >1h; the only hook that suggests /clear | `TOI_UU_TOKEN_NO_COLD=1` |
 | window_budget | 11 | session start: how much of the account's 5h window is used | `TOI_UU_TOKEN_NO_WINDOW=1` |
 | pre_compact_save | 1 | before auto-compact saves your last requests, edited files and last answer; reloads them after | `TOI_UU_TOKEN_NO_PRECOMPACT=1` |

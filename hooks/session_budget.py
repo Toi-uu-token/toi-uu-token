@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
-"""toi-uu-token: nudge once when a session reaches 40 tool calls or 150k context (PostToolUse). Never blocks.
+"""toi-uu-token: nudge once when a session reaches 40 tool calls or 185k context (PostToolUse). Never blocks.
 
 Counts tool calls per session in a temp file; context = last assistant usage in the transcript.
 The nudge asks the model to write a <=10-line handoff note (HANDOFF.md) and keep going. It never suggests /clear:
 only cold_session.py does, when the user comes back after more than 1 hour.
+The context mark sits ~15k below the auto-compaction point, so the note is written before the chat is summarised.
 Repeats every further 40 calls. Disable: TOI_UU_TOKEN_OFF=1 or TOI_UU_TOKEN_NO_BUDGET=1. Tune: TOI_UU_TOKEN_CALLS, TOI_UU_TOKEN_CTX.
 """
 import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _transcript import last_usage, noi, vi  # noqa: E402
-from early_compact import nen_som  # noqa: E402
+from early_compact import diem_nen, nen_som  # noqa: E402
 
 CALLS = int(os.environ.get('TOI_UU_TOKEN_CALLS', 40))
-CTX = int(os.environ.get('TOI_UU_TOKEN_CTX', 150_000))
+CTX = int(os.environ.get('TOI_UU_TOKEN_CTX', 185_000))
+TRUOC_NEN = 15_000      # nén ở ~200k → nhắc ở 185k; máy đặt mức nén thấp hơn thì nhắc sớm theo
 
 
 def state_path(sid):
     d = os.path.join(tempfile.gettempdir(), 'toi-uu-token-budget')
     os.makedirs(d, exist_ok=True)
     return os.path.join(d, (sid or 'unknown').replace('/', '_') + '.json')
+
+
+def moc_ctx(cwd, model):
+    d = None if 'TOI_UU_TOKEN_CTX' in os.environ else diem_nen(cwd, model)
+    return min(CTX, max(d - TRUOC_NEN, 50_000)) if d else CTX
 
 
 def main():
@@ -38,13 +45,14 @@ def main():
         st = {'calls': 0, 'next': CALLS, 'ctx_warned': False, 'said': False}
     st['calls'] += 1
     ctx, model = last_usage(ev.get('transcript_path') or '')[:2]
+    moc = moc_ctx(ev.get('cwd') or '', model)
     why = why_vi = None
     if st['calls'] >= st['next']:
         why, why_vi = f'{st["calls"]} tool calls', f'Claude đã làm {st["calls"]} bước trong phiên này'
         st['next'] += CALLS
-    elif ctx >= CTX and not st['ctx_warned']:
+    elif ctx >= moc and not st['ctx_warned']:
         why, why_vi = f'context {ctx // 1000}k tokens', 'chat đã quá dài'
-    if why and ctx >= CTX:
+    if why and ctx >= moc:
         st['ctx_warned'] = True
     said = st.get('said', False)   # Y1: người dùng chỉ thấy lời nhắc 1 lần/phiên; sau đó chỉ thanh trạng thái báo ⚠
     if why:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""toi-uu-token: tự nén sớm — để Claude Code tự tóm tắt chat dài ở ~140 nghìn token, không phải gõ /clear.
+"""toi-uu-token: tự nén sớm — để Claude Code tự tóm tắt chat dài ở ~200 nghìn token, không phải gõ /clear.
 
-Cách làm: đặt khoá chính thức "autoCompactWindow": 170000 trong ~/.claude/settings.json. Chỉ đặt khi người dùng CHƯA tự
+Cách làm: đặt khoá chính thức "autoCompactWindow": 233000 trong ~/.claude/settings.json. Chỉ đặt khi người dùng CHƯA tự
 chỉnh gì về tự nén (kể cả đã tắt). Ghi dấu vào <CLAUDE_CONFIG_DIR>/toi-uu-token/nen-som.json để lúc tắt/gỡ chỉ bỏ đúng
 giá trị gói đã đặt.
 
@@ -14,7 +14,8 @@ Vì sao không dùng CLAUDE_AUTOCOMPACT_PCT_OVERRIDE: tài liệu Claude Code (e
 """
 import json, os, shutil, sys
 
-WINDOW = 170_000        # cửa sổ; Claude Code nén khi còn cách mép ~33k → ~137k (đo 45 lần: 131–143k)
+WINDOW = 233_000        # cửa sổ; Claude Code nén khi còn cách mép ~33k → ~200k (0.4.21; đo với 170000: nén ở 131–143k)
+CU = (170_000,)         # mức gói đặt ở bản trước (0.4.15–0.4.20): cài lại thì nâng lên, tắt/gỡ thì vẫn bỏ được
 LE = 33_000
 SOM = 250_000           # nén ở dưới mức này mới coi là "sớm" → khỏi nhắc /clear
 CONG_TAC = 'TOI_UU_TOKEN_NO_EARLYCOMPACT'
@@ -97,7 +98,7 @@ def tinh_trang(s):
         return 'tat-nen'
     if any(_bien(s, k) for k in BIEN):
         return 'tu-dat'
-    if co_dau and s.get('autoCompactWindow') == WINDOW:
+    if co_dau and s.get('autoCompactWindow') in (WINDOW,) + CU:
         return 'cua-goi'
     if _cua_so(s) is not None:
         return 'tu-dat'
@@ -105,8 +106,9 @@ def tinh_trang(s):
 
 
 def dat(s):
-    """Thêm khoá vào s khi còn trống. -> True nếu có đổi (người gọi tự ghi s rồi gọi danh_dau())."""
-    if tinh_trang(s) != 'trong':
+    """Thêm khoá vào s khi còn trống, hoặc nâng mức cũ của chính gói. -> True nếu có đổi (người gọi tự ghi s rồi gọi danh_dau())."""
+    t = tinh_trang(s)
+    if t != 'trong' and not (t == 'cua-goi' and s['autoCompactWindow'] in CU):
         return False
     s['autoCompactWindow'] = WINDOW
     return True
@@ -120,7 +122,7 @@ def danh_dau():
 
 def bo(s):
     """Bỏ đúng giá trị gói đã đặt. -> True nếu có đổi."""
-    if os.path.exists(dau()) and s.get('autoCompactWindow') == WINDOW:
+    if os.path.exists(dau()) and s.get('autoCompactWindow') in (WINDOW,) + CU:
         s.pop('autoCompactWindow')
         return True
     return False
@@ -131,10 +133,11 @@ def xoa_dau():
         os.remove(dau())
 
 
-def nen_som(cwd='', model=''):
-    """Phiên này có tự nén sớm không (≤ SOM)? Đọc theo thứ tự Claude Code dùng: biến môi trường → dự án → máy."""
+def diem_nen(cwd='', model=''):
+    """Phiên này tự nén ở khoảng bao nhiêu token? None = đã tắt hoặc để mặc định. Đọc theo thứ tự Claude Code dùng:
+    biến môi trường → dự án → máy."""
     if any(_bat(os.environ.get(k, '')) for k in TAT_NEN):
-        return False
+        return None
     tep = [os.path.join(cwd, '.claude', t) for t in ('settings.local.json', 'settings.json')] if cwd else []
     rong, bat = None, None
     for p in tep + [duong()]:
@@ -147,17 +150,23 @@ def nen_som(cwd='', model=''):
         if rong is None:
             rong = _cua_so(s, model or '?')
     if bat is False:
-        return False
+        return None
     w = so(os.environ.get(BIEN[0])) or so(rong)
     pct = so(os.environ.get(BIEN[1]))
     diem = [w - LE] if w else []
     if pct and 0 < pct <= 100:
         diem.append((w or 1_000_000) * pct // 100)     # không có cửa sổ riêng → tính theo 1 triệu (ca xấu nhất)
-    return bool(diem) and min(diem) <= SOM
+    return min(diem) if diem else None
+
+
+def nen_som(cwd='', model=''):
+    """Phiên này có tự nén sớm không (≤ SOM)?"""
+    d = diem_nen(cwd, model)
+    return d is not None and d <= SOM
 
 
 CAU = {
-    'cua-goi': ('bat', 'Chat dài tới khoảng 140 nghìn token thì Claude tự tóm tắt rồi làm tiếp, bạn không cần gõ /clear.'),
+    'cua-goi': ('bat', 'Chat dài tới khoảng 200 nghìn token thì Claude tự tóm tắt rồi làm tiếp, bạn không cần gõ /clear.'),
     'tu-dat': ('tu-dat', 'Máy bạn đã có mức tự nén riêng, gói giữ nguyên.'),
     'tat-nen': ('tat', 'Bạn đang tắt tự nén của Claude Code, gói giữ nguyên.'),
     'cong-tac': ('tat', 'Tự nén sớm đang tắt theo ý bạn.'),

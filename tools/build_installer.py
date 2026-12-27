@@ -9,10 +9,9 @@ import base64, hashlib, io, os, subprocess, sys, tarfile, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'toi-uu-token-CAI-DAT.txt')
 OUT_WIN = os.path.join(ROOT, 'dist', 'toi-uu-token-CAI-DAT-WINDOWS.py')
-TIN_WIN = os.path.join(ROOT, 'dist', 'toi-uu-token-TIN-NHAN-WINDOWS.txt')
 TIN = os.path.join(ROOT, 'dist', 'toi-uu-token-TIN-NHAN.txt')
-TIN_MO = ('Gửi bạn gói "Tối ưu token" cho Claude (gói Pro trở lên, cài trên máy tính): tải file toi-uu-token-CAI-DAT.txt '
-          'kèm theo về máy, mở app Claude → tab Code, rồi chép NGUYÊN tin nhắn này dán vào và gửi.')
+TIN_MO = ('Gửi bạn gói "Tối ưu token" cho Claude (gói Pro trở lên, cài trên máy tính Windows hoặc Mac): '
+          'mở app Claude → tab Code, rồi chép NGUYÊN tin nhắn này dán vào và gửi.')
 TIN_CUOI = 'Claude sẽ xin phép vài lần (nút Allow / Cho phép) — cứ bấm cho phép.'
 
 TEMPLATE = r'''#!/usr/bin/env bash
@@ -34,7 +33,7 @@ if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ]; then
 fi
 # Git Bash trên Windows: máy thường không có python3, móc sẽ hỏng → dùng bộ cài riêng cho Windows.
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*)
-  say "❌ Máy này là Windows. Dùng câu cài cho Windows: https://github.com/Toi-uu-token/toi-uu-token/blob/main/CAI_WINDOWS.md"; exit 2;; esac
+  say "❌ Máy này là Windows. Dán câu ở trang này, Claude tự tải đúng bản Windows: https://github.com/Toi-uu-token/toi-uu-token/blob/main/CAI_WINDOWS.md"; exit 2;; esac
 # macOS chưa có Command Line Tools: /usr/bin/python3 là bản giả (chỉ bật hộp hỏi cài) → command -v vẫn qua; phải chạy thử.
 python3 -c 'import sys' >/dev/null 2>&1 || { say "❌ Máy chưa có python3 chạy được. Mac: nếu hiện hộp hỏi cài Command Line Tools → bấm Cài (Install), chờ xong rồi cài lại (hoặc chạy  xcode-select --install )."; exit 1; }
 CLAUDE_BIN="$(command -v claude || true)"
@@ -153,23 +152,19 @@ def cau_a():
 
 
 def cau_w():
-    """Khối ``` đầu tiên trong CAI_WINDOWS.md — 1 nguồn duy nhất cho trang, tin nhắn và test."""
+    """Khối ``` đầu tiên trong CAI_WINDOWS.md — phải giống hệt Câu A (1 câu cho mọi máy)."""
     return open(os.path.join(ROOT, 'CAI_WINDOWS.md'), encoding='utf-8').read().split('```\n', 1)[1].split('\n```', 1)[0].strip()
 
 
 def build_tin_nhan():
     """dist/toi-uu-token-TIN-NHAN.txt: chữ thuần để dán Zalo/Messenger (không ``` hay **), người nhận chép nguyên tin."""
     a = cau_a()
+    assert cau_w() == a, 'CAI_WINDOWS.md và CAI_DAT_1_CAU.md lệch nhau: phải cùng 1 câu cài'
     txt = f'{TIN_MO}\n\n{a}\n\n{TIN_CUOI}\n'
     assert '```' not in txt and '**' not in txt, 'tin nhắn lẫn markdown'
     with open(TIN, 'w', encoding='utf-8') as f:
         f.write(txt)
     print(f'{TIN}  Câu A {len(a)} ký tự · tin nhắn {len(txt.strip())} ký tự')
-    w = cau_w() + '\n'
-    assert '```' not in w and '**' not in w, 'tin nhắn Windows lẫn markdown'
-    with open(TIN_WIN, 'w', encoding='utf-8') as f:
-        f.write(w)
-    print(f'{TIN_WIN}  {len(w.strip())} ký tự')
 
 
 APP_SKILLS = ('toi-uu-token', 'tu-duy-claude')

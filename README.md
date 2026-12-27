@@ -6,7 +6,7 @@ tài khoản miễn phí. Hai kiểu người:
 2. **Hay hết limit 5 giờ / chạm trần tuần** (Claude Code): chặn những chỗ đốt token lớn nhất, và cho bạn thấy
    cửa sổ 5 giờ đã tiêu bao nhiêu.
 
-> **Bắt đầu ở đây:** bấm **[`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)**, chọn đúng máy của bạn rồi chép 1 câu cho Claude tự soi an toàn, tự cài:
+> **Bắt đầu ở đây:** bấm **[`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)**, chép 1 câu cho Claude tự nhận ra máy (Windows, Mac), tự soi an toàn, tự cài:
 > ① có máy tính → **Câu A** · ② dùng điện thoại, có máy tính ở nhà → cũng **Câu A** (cài trên máy tính) · ③ chỉ có điện thoại → **[Câu D](CAI_DAT_1_CAU.md#không-có-máy-tính)**.
 > Cài xong Claude hỏi bạn 1 câu và đo luôn — không phải thoát app, không phải gõ lệnh.
 
@@ -19,7 +19,7 @@ English: `README.en.md`.
 
 👉 Bấm **[`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)**:
 - ① ② Có máy tính → **Câu A**, dán vào Claude Code: máy tự nhắc, tự bàn giao, làm được cả từ điện thoại (`/rc`).
-  Máy **Windows** → dùng câu riêng ở **[`CAI_WINDOWS.md`](CAI_WINDOWS.md)**.
+  Windows hay Mac đều cùng câu này, Claude tự nhận ra máy.
 - ③ Chỉ có điện thoại → bấm **[Câu D](CAI_DAT_1_CAU.md#không-có-máy-tính)**, chép nguyên khối, dán vào chat mới, gửi. Không cài, không tải gì.
 
 Đọc thêm nếu muốn (không bắt buộc): `HIEU_LUOT_3_PHUT.md` · `BAN_GIAO_COPY_PASTE.md` · `BAT_DAU_5_PHUT.md` ·
@@ -36,14 +36,14 @@ English: `README.en.md`.
   thành phiên ngắn, giữ phần nền nhỏ, và đừng nhét cả file to vào cuộc trò chuyện.
 
 ### Cài trên máy Windows
-👉 Làm theo **[`CAI_WINDOWS.md`](CAI_WINDOWS.md)**: chép 1 câu, dán vào tab Code, gõ `ok`. Chạy thẳng trên Windows,
-không cần WSL, không cần quyền quản trị, không phải khởi động lại máy. Máy chưa có Python thì Claude cài giúp.
+👉 Cùng 1 câu như máy Mac, ở **[`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)**: dán vào tab Code, gõ `ok`. Chạy thẳng trên Windows,
+không cần WSL, không cần quyền quản trị, không phải khởi động lại máy. Máy chưa có Python thì Claude cài giúp. Gặp lỗi: xem cuối trang [`CAI_WINDOWS.md`](CAI_WINDOWS.md).
 
 ### Cài vào Claude Code
 **Cách dễ nhất (người mới): làm theo [`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)** — chép 1 câu, Claude tự soi an toàn rồi tự cài, tự gắn thanh
-trạng thái. Máy Windows: xem [`CAI_WINDOWS.md`](CAI_WINDOWS.md).
+trạng thái.
 
-**Cách khác — chỉ cho người đã quen Claude Code** (khoảng 1 phút): gõ từng dòng dưới đây vào ô chat của tab **Code**
+**Cách khác — chỉ cho Mac / Linux và người đã quen Claude Code** (khoảng 1 phút; Windows dùng Câu A, cài kiểu này móc không chạy): gõ từng dòng dưới đây vào ô chat của tab **Code**
 (hoặc Terminal đang chạy `claude`), gửi riêng từng dòng:
 ```
 /plugin marketplace add Toi-uu-token/toi-uu-token
@@ -52,8 +52,8 @@ trạng thái. Máy Windows: xem [`CAI_WINDOWS.md`](CAI_WINDOWS.md).
 Rồi mở lại Claude: dùng app → đóng hẳn app Claude rồi mở lại · dùng Terminal → gõ `/exit` rồi gõ `claude`.
 
 **Muốn gửi cho bạn bè qua Messenger / Zalo?**
-1. Gửi 2 file `dist/toi-uu-token-CAI-DAT.txt` và `CAI_DAT_1_CAU.md`.
-2. Người nhận chép "Câu A" dán vào Claude Code — Claude soi an toàn, chờ "ok" rồi cài.
+Gửi 1 link này, máy Windows hay Mac đều dùng được: `https://github.com/Toi-uu-token/toi-uu-token/blob/main/CAI_DAT_1_CAU.md`
+Người nhận chép "Câu A" dán vào Claude Code — Claude tự tải đúng bản, soi an toàn, chờ "ok" rồi cài.
 
 **Thanh trạng thái** hiện: `bước 12/40 · chat ~85 nghìn chữ · 5 giờ 42% · tuần 18% · model · effort`.
 Cài bằng `CAI_DAT_1_CAU.md` thì máy tự gắn thanh này và tự giữ lịch sử 365 ngày — **bỏ qua đoạn dưới**.
@@ -66,8 +66,8 @@ Người mới bỏ qua bảng này được: cài bằng Câu A xong là máy t
 | Móc | Khi nào · làm gì | Tắt riêng |
 |---|---|---|
 | Chặn đọc file lớn | Claude định đọc nguyên file to (>15KB) hoặc đọc lại file chưa đổi → chặn, bảo đọc từng đoạn | `TOI_UU_TOKEN_NO_BIGREAD=1` |
-| Tự nén sớm | Chat dài tới khoảng 140 nghìn token → Claude tự tóm tắt rồi làm tiếp, bạn không phải gõ gì ([nói rõ hơn](#tự-nén-sớm)) | `TOI_UU_TOKEN_NO_EARLYCOMPACT=1` |
-| Nhắc bàn giao | Claude làm tới 40 bước hoặc chat quá dài (150k) → Claude tự ghi bàn giao. rồi làm tiếp, bạn không phải làm gì | `TOI_UU_TOKEN_NO_BUDGET=1` |
+| Tự nén sớm | Chat dài tới khoảng 200 nghìn token → Claude tự tóm tắt rồi làm tiếp, bạn không phải gõ gì ([nói rõ hơn](#tự-nén-sớm)) | `TOI_UU_TOKEN_NO_EARLYCOMPACT=1` |
+| Nhắc bàn giao | Claude làm tới 40 bước hoặc chat quá dài (185k, ngay trước lúc tự nén) → Claude tự ghi bàn giao rồi làm tiếp, bạn không phải làm gì | `TOI_UU_TOKEN_NO_BUDGET=1` |
 | Cảnh báo phiên nguội | Quay lại chat dài sau >1 giờ → báo tin kế tiếp sẽ đắt, khuyên bàn giao rồi `/clear` (lúc duy nhất gói khuyên `/clear`) | `TOI_UU_TOKEN_NO_COLD=1` |
 | Khung 5 giờ | Mỗi lần mở: khung 5 giờ còn bao lâu, đã dùng bao nhiêu so với khung thường ngày của bạn | `TOI_UU_TOKEN_NO_WINDOW=1` |
 | Gõ "tiếp" là làm tiếp | Sau `/clear` (hoặc mở lại trong 12 giờ) tự nạp bàn giao → bạn chỉ gõ "tiếp" (hoặc chữ `t`) | `TOI_UU_TOKEN_NO_HANDOFFLOAD=1` |
@@ -80,8 +80,8 @@ Người mới bỏ qua bảng này được: cài bằng Câu A xong là máy t
 
 ### Tự nén sớm
 Claude Code vốn tự tóm tắt ("nén") khi chat gần đầy. Với model có cửa sổ 1 triệu token, mặc định phải tới khoảng 370
-nghìn token mới nén (có trường hợp muộn hơn), trong khi mỗi bước Claude đều đọc lại cả chat. Gói đặt `"autoCompactWindow": 170000` trong
-`~/.claude/settings.json` để nén ở khoảng 140 nghìn.
+nghìn token mới nén (có trường hợp muộn hơn), trong khi mỗi bước Claude đều đọc lại cả chat. Gói đặt `"autoCompactWindow": 233000` trong
+`~/.claude/settings.json` để nén ở khoảng 200 nghìn (bản trước 0.4.21: 140 nghìn; cài lại là máy tự đổi).
 - **Được:** chat không phình quá mức đó, và bạn không phải nhớ gõ `/clear` giữa việc.
 - **Mất:** mỗi lần nén Claude dừng tới khoảng 1 phút và có thể sót chi tiết nhỏ (gói lưu ý chính trước, nén xong nạp lại).
   Lần nén cũng tốn token, nên có thể không lợi với việc ngắn. Anthropic khuyên để mức mặc định; gói chọn sớm hơn cho
@@ -116,7 +116,7 @@ Không cần chỉnh gì để dùng. Phần này cho người muốn đổi m�
 | `TOI_UU_TOKEN_NO_…=1` | – | tắt từng móc (bảng trên); `TOI_UU_TOKEN_NO_DONATE=1` tắt dòng ủng hộ; `TOI_UU_TOKEN_NO_DAY7=1` tắt tin cảm ơn ngày thứ 7 |
 | `TOI_UU_TOKEN_BIG_BYTES` | 15000 | ngưỡng "file lớn" |
 | `TOI_UU_TOKEN_REREAD_BYTES` | 4000 | ngưỡng chặn đọc lại |
-| `TOI_UU_TOKEN_CALLS` / `TOI_UU_TOKEN_CTX` | 40 / 150000 | mốc nhắc bàn giao |
+| `TOI_UU_TOKEN_CALLS` / `TOI_UU_TOKEN_CTX` | 40 / 185000 | mốc nhắc bàn giao |
 | `TOI_UU_TOKEN_COLD_MIN` / `TOI_UU_TOKEN_COLD_CTX` | 60 / 50000 | phiên nguội: phút nghỉ / ngữ cảnh tối thiểu |
 | `TOI_UU_TOKEN_RESTATE_CHARS` | 150 | tin dài bao nhiêu ký tự thì nhắc 🧭 |
 | `TOI_UU_TOKEN_PLAN_STRICT=1` | – | soát kế hoạch chuyển sang CHẶN thay vì nhắc |
@@ -150,7 +150,7 @@ Tắt bằng `TOI_UU_TOKEN_NO_DONATE=1`.
 ## Kiểm · Gỡ
 - Kiểm: `python3 tests/test_hooks.py` · `python3 tests/test_nen_som.py`
 - Gỡ:
-  - Nếu cài bằng plugin: `/plugin uninstall toi-uu-token`, rồi xoá dòng `"autoCompactWindow": 170000` trong `~/.claude/settings.json` (nếu có).
+  - Nếu cài bằng plugin: `/plugin uninstall toi-uu-token`, rồi xoá dòng `"autoCompactWindow": 233000` trong `~/.claude/settings.json` (nếu có).
   - Nếu cài bằng file .txt: `bash ~/.toi-uu-token/tools/uninstall.sh`.
   - Xoá dòng `statusLine` nếu bạn đã tự thêm.
   - Sổ token nằm ở `~/.claude/token-ledger.csv`, xoá tuỳ ý.

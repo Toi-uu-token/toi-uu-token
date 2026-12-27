@@ -17,15 +17,14 @@
    **Open folder…** → chọn thư mục công việc.
 3. Gõ việc cần làm như chat bình thường. Khi Claude xin phép sửa file hay chạy lệnh: đọc qua rồi bấm cho phép.
 
-## Thêm gói "Tối ưu token" (tuỳ chọn, máy Mac, 1 câu)
+## Thêm gói "Tối ưu token" (tuỳ chọn, Windows hay Mac, 1 câu)
 Gói thêm: chặn Claude đọc nguyên file quá lớn · nhắc bàn giao đúng lúc · lưu bối cảnh trước khi tóm tắt để không
 sót chi tiết.
-1. Tải file `toi-uu-token-CAI-DAT.txt` về thư mục **Tải về** (Downloads). Chỉ dùng file từ nguồn bạn tin.
-2. Mở `CAI_DAT_1_CAU.md`, chép nguyên khối **Câu A**, dán vào tab Code, gửi. Claude tự soi file có an toàn không,
-   báo món trùng với đồ bạn đã có, rồi chờ bạn.
-3. Gõ "ok" → bấm cho phép khi Claude xin chạy lệnh. Xong thì thoát app, mở lại, gõ `/toi-uu-token:bat-dau`.
+1. Mở `CAI_DAT_1_CAU.md`, chép nguyên khối **Câu A**, dán vào tab Code, gửi. Claude tự tải đúng bản cho máy bạn, soi file
+   có an toàn không, báo món trùng với đồ bạn đã có, rồi chờ bạn.
+2. Gõ "ok" → bấm cho phép khi Claude xin chạy lệnh. Xong thì thoát app, mở lại, gõ `/toi-uu-token:bat-dau`.
 
-Máy hỏi cài "Command Line Tools"? Bấm **Cài đặt**, chờ xong rồi gửi lại câu ở bước 2.
+Máy hỏi cài "Command Line Tools"? Bấm **Cài đặt**, chờ xong rồi gửi lại câu ở bước 1.
 
 ## Vẫn thích app chat thường?
 Không sao — dùng `BAN_GIAO_COPY_PASTE.md`: 1 lần chép, 1 lần dán.
