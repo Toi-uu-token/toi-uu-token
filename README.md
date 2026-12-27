@@ -94,7 +94,7 @@ Người mới bỏ qua bảng này được: cài bằng Câu A xong là máy t
 | Chặn vòng chờ vô hạn | Chặn lệnh chờ có thể chạy mãi không dừng | `TOI_UU_TOKEN_NO_LOOPGUARD=1` |
 | Nhắc "🧭 Tôi hiểu" | Tin nhắn dài → Claude tóm ý bạn ≤4 gạch trước khi làm | `TOI_UU_TOKEN_NO_RESTATE=1` |
 | Soát kế hoạch | Kế hoạch thiếu 3 dòng ⚡ Vật lý · ✂️ Tối giản · ⚖️ 80/20 → Claude tự thêm | `TOI_UU_TOKEN_NO_PLANCHECK=1` |
-| Nhắc hạ mức suy nghĩ | Tin ngắn, việc nhẹ mà mức suy nghĩ đang cao nhất (xhigh/max) → nhắc bạn gõ `/effort medium` (≤1 lần/45 phút) | `TOI_UU_TOKEN_NO_EFFORT=1` |
+| Nhắc hạ mức suy nghĩ | Tin ngắn, việc nhẹ mà mức suy nghĩ đang cao nhất (xhigh/max) → nhắc bạn gõ `/effort high` (≤1 lần/45 phút) | `TOI_UU_TOKEN_NO_EFFORT=1` |
 | Giao thợ rẻ | Claude sửa tới file thứ 5 trong phiên → nhắc giao phần đã rõ bước cho agent `tho` (model rẻ hơn) | `TOI_UU_TOKEN_NO_DELEGATE=1` |
 
 ### Tự nén sớm

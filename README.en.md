@@ -24,7 +24,7 @@ Restart Claude Code.
   - endless wait-loop guard
   - "🧭 My understanding" nudge
   - plan check (warn-only)
-  - effort nudge (light message at xhigh/max effort → suggest `/effort medium`)
+  - effort nudge (light message at xhigh/max effort → suggest `/effort high`)
   - delegate nudge (5th file edit → hand clear mechanical work to the cheap `tho` agent)
 - **Status line:** `calls · ctx · 5h % · wk % · model · effort`. Messages shown to you are Vietnamese by default — set `TOI_UU_TOKEN_LANG=en` for English. **Commands:** `/handoff`, `/toi-uu-token:token-report`.
 - **Skills:**

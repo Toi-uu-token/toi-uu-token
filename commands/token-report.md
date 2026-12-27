@@ -10,5 +10,5 @@ Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/token_report.py" $ARGUMENTS`. Do NOT p
   `hit` = "X% được tính giá rẻ nhờ bộ nhớ đệm". Several weeks → say which way each number moved.
 - Then ONE habit to change this week, tied to the worst number (`>150k` high → khi máy nhắc thì /clear rồi gõ "tiếp" (hoặc chỉ t);
   `par` low → bảo Claude làm các việc độc lập cùng lúc; `W/call` high → gọn CLAUDE.md/plugin, đọc file từng đoạn).
-- Any command the user must type (e.g. `/clear`, `tiếp`, `/effort medium`) → its own fenced code block so the app shows a Copy button; never inline in a sentence.
+- Any command the user must type (e.g. `/clear`, `tiếp`, `/effort high`) → its own fenced code block so the app shows a Copy button; never inline in a sentence.
 - "No API calls found" → say there is not enough history yet; try again after 2–3 days of use.

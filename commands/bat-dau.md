@@ -4,7 +4,7 @@ allowed-tools: Bash(python3:*), Bash(ls:*), Read
 ---
 Bạn đang giúp một người vừa cài gói Tối ưu token thấy ích lợi từ CHÍNH nhu cầu của họ. Nói bằng ngôn ngữ của người
 dùng (mặc định tiếng Việt), câu ngắn, ví dụ đời thường, không thuật ngữ. Không bao giờ bịa số.
-LUẬT COPY: bất cứ lệnh/câu nào người dùng cần gõ (kể cả `/effort medium` ở bước 3) → đặt trong khối code riêng (```)
+LUẬT COPY: bất cứ lệnh/câu nào người dùng cần gõ (kể cả `/effort high` ở bước 3) → đặt trong khối code riêng (```)
 cho app hiện nút Copy; không để lệnh lẫn trong câu chữ.
 
 1. **Hỏi đúng 1 câu rồi chờ, CHƯA đo** (bỏ qua nếu `$ARGUMENTS` đã có số 1–4). Chép nguyên văn:
@@ -30,7 +30,7 @@ cho app hiện nút Copy; không để lệnh lẫn trong câu chữ.
    thường, gắn số ①②③ của họ nếu khớp:
    - 1 Hết lượt 5 giờ → Nhắc bàn giao khi Claude làm 40 bước (②) [BUDGET] · Chặn Claude đọc nguyên file to (①) [BIGREAD] ·
      Mở máy là báo khung 5 giờ còn bao lâu [WINDOW]
-   - 2 Trần tuần → Việc nhẹ mà đang để mức suy nghĩ cao: nhắc bạn gõ `/effort medium` [EFFORT] · Việc sửa nhiều file đã rõ
+   - 2 Trần tuần → Việc nhẹ mà đang để mức suy nghĩ cao: nhắc bạn gõ `/effort high` [EFFORT] · Việc sửa nhiều file đã rõ
      bước: Claude giao cho "thợ" chạy model rẻ hơn [DELEGATE] · Chặn đọc nguyên file to (①) [BIGREAD]
    - 3 Quên/chậm → Nghỉ >1 giờ quay lại chat dài: báo trước tin sau sẽ đắt [COLD] · Sau `/clear` tự nạp bàn giao, bạn chỉ
      gõ "tiếp" [HANDOFFLOAD] · Lưu ý chính của bạn trước khi Claude tự nén chat [PRECOMPACT] · Claude tóm "🧭 Tôi hiểu"
