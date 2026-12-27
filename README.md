@@ -6,7 +6,7 @@ tài khoản miễn phí. Hai kiểu người:
 2. **Hay hết limit 5 giờ / chạm trần tuần** (Claude Code): chặn những chỗ đốt token lớn nhất, và cho bạn thấy
    cửa sổ 5 giờ đã tiêu bao nhiêu.
 
-> **Bắt đầu ở đây:** bấm **[`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)**, chép 1 câu cho Claude tự nhận ra máy (Windows, Mac), tự soi an toàn, tự cài:
+> **Bắt đầu ở đây:** bấm **[`CAI_DAT_1_CAU.md`](CAI_DAT_1_CAU.md)**, chép 1 câu ngắn dán vào Claude Code, Claude tự nhận ra máy (Windows, Mac), tự soi an toàn, tự cài:
 > ① có máy tính → **Câu A** · ② dùng điện thoại, có máy tính ở nhà → cũng **Câu A** (cài trên máy tính) · ③ chỉ có điện thoại → **[Câu D](CAI_DAT_1_CAU.md#không-có-máy-tính)**.
 > Cài xong Claude hỏi bạn 1 câu và đo luôn — không phải thoát app, không phải gõ lệnh.
 
@@ -53,7 +53,7 @@ Rồi mở lại Claude: dùng app → đóng hẳn app Claude rồi mở lại 
 
 **Muốn gửi cho bạn bè qua Messenger / Zalo?**
 Gửi 1 link này, máy Windows hay Mac đều dùng được: `https://github.com/Toi-uu-token/toi-uu-token/blob/main/CAI_DAT_1_CAU.md`
-Người nhận chép "Câu A" dán vào Claude Code — Claude tự tải đúng bản, soi an toàn, chờ "ok" rồi cài.
+Hoặc gửi luôn câu `Cài giúp tôi gói ở link này: <link trên>` để người nhận dán vào Claude Code — Claude tự tải đúng bản, soi an toàn, chờ "ok" rồi cài.
 
 **Thanh trạng thái** hiện: `bước 12/40 · chat ~85 nghìn chữ · 5 giờ 42% · tuần 18% · model · effort`.
 Cài bằng `CAI_DAT_1_CAU.md` thì máy tự gắn thanh này và tự giữ lịch sử 365 ngày — **bỏ qua đoạn dưới**.

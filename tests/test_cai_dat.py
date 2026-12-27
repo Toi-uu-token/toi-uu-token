@@ -119,10 +119,12 @@ class HopCat(unittest.TestCase):
         for chot in ('Cloud', 'KHÔNG chạy file', '__GOI__', 'trùng', '"ok"', 'HANDOFF.md', 'Cho phép'):
             self.assertIn(chot, txt)
         md = open(os.path.join(ROOT, 'CAI_DAT_1_CAU.md'), encoding='utf-8').read()
-        cau_a = md.split('## Câu A', 1)[1].split('```\n', 1)[1].split('\n```', 1)[0].strip()
+        cau_a = md.split('## Phần dành cho Claude', 1)[1].split('```\n', 1)[1].split('\n```', 1)[0].strip()
         self.assertIn(cau_a, txt)
         win = open(os.path.join(ROOT, 'CAI_WINDOWS.md'), encoding='utf-8').read()
-        self.assertIn('```\n' + cau_a + '\n```', win)      # Long 27/12: 1 câu cho mọi máy, 2 trang không được lệch
+        ngan = '```\nCài giúp tôi gói ở link này: https://github.com/Toi-uu-token/toi-uu-token/blob/main/CAI_DAT_1_CAU.md\n```'
+        self.assertIn(ngan, md.split('## Câu A', 1)[1][:300])     # Long 27/12: người mới chỉ chép 1 câu ngắn, 2 trang như nhau
+        self.assertIn(ngan, win)
         for f in ('toi-uu-token-CAI-DAT-WINDOWS.py', 'toi-uu-token-CAI-DAT.txt'):
             self.assertIn('https://github.com/Toi-uu-token/toi-uu-token/raw/main/dist/' + f, cau_a)
             self.assertTrue(os.path.exists(os.path.join(ROOT, 'dist', f)), f)

@@ -145,21 +145,21 @@ def main():
 
 
 def cau_a():
-    """Khối ``` đầu tiên dưới '## Câu A' trong CAI_DAT_1_CAU.md — 1 nguồn duy nhất cho md, tin nhắn và test."""
+    """Khối đầy đủ cho Claude làm theo ('## Phần dành cho Claude' trong CAI_DAT_1_CAU.md) — 1 nguồn duy nhất cho md, tin nhắn và test."""
     md = open(os.path.join(ROOT, 'CAI_DAT_1_CAU.md'), encoding='utf-8').read()
-    sau = md.split('## Câu A', 1)[1]
+    sau = md.split('## Phần dành cho Claude', 1)[1]
     return sau.split('```\n', 1)[1].split('\n```', 1)[0].strip()
 
 
-def cau_w():
-    """Khối ``` đầu tiên trong CAI_WINDOWS.md — phải giống hệt Câu A (1 câu cho mọi máy)."""
-    return open(os.path.join(ROOT, 'CAI_WINDOWS.md'), encoding='utf-8').read().split('```\n', 1)[1].split('\n```', 1)[0].strip()
+def cau_ngan(trang):
+    """Khối ``` đầu tiên của trang = câu ngắn người dùng chép (1 câu cho mọi máy, 2 trang phải giống hệt nhau)."""
+    return open(os.path.join(ROOT, trang), encoding='utf-8').read().split('```\n', 1)[1].split('\n```', 1)[0].strip()
 
 
 def build_tin_nhan():
     """dist/toi-uu-token-TIN-NHAN.txt: chữ thuần để dán Zalo/Messenger (không ``` hay **), người nhận chép nguyên tin."""
     a = cau_a()
-    assert cau_w() == a, 'CAI_WINDOWS.md và CAI_DAT_1_CAU.md lệch nhau: phải cùng 1 câu cài'
+    assert cau_ngan('CAI_WINDOWS.md') == cau_ngan('CAI_DAT_1_CAU.md') != a, 'CAI_WINDOWS.md và CAI_DAT_1_CAU.md lệch nhau: phải cùng 1 câu cài ngắn'
     txt = f'{TIN_MO}\n\n{a}\n\n{TIN_CUOI}\n'
     assert '```' not in txt and '**' not in txt, 'tin nhắn lẫn markdown'
     with open(TIN, 'w', encoding='utf-8') as f:
